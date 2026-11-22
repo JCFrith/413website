@@ -149,3 +149,32 @@
   background: linear-gradient(to top, rgba(10, 10, 10, 0.78), rgba(10, 10, 10, 0));
   pointer-events: none;
 }
+
+/* Help panel on each tag: hover with a mouse, tap on touch. */
+.wl-chip { pointer-events: auto; cursor: help; }
+.walk-label.is-open { z-index: 5; }
+.walk-label.is-open .wl-chip { border-color: rgba(255, 255, 255, 0.5); background: rgba(10, 10, 10, 0.94); }
+.wl-i {
+  display: inline-grid; place-items: center;
+  width: 15px; height: 15px; margin-left: 0.45rem; vertical-align: 0.08em;
+  border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 50%;
+  font-size: 0.62rem; font-weight: 700; font-style: normal; line-height: 1; color: rgba(255, 255, 255, 0.85);
+}
+.wl-tip {
+  position: absolute; left: 0; top: 100%;
+  width: min(280px, calc(100vw - 32px));
+  padding: 0.75rem 0.85rem 0.8rem;
+  background: #0A0A0A;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  white-space: normal; text-align: left; pointer-events: none;
+  opacity: 0; visibility: hidden; transform: translateY(4px);
+  transition: opacity 150ms var(--ease-out, ease-out), transform 150ms var(--ease-out, ease-out), visibility 0s 150ms;
+}
+.walk-label.is-open .wl-tip { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.wl-tip-title { font-size: 0.86rem; font-weight: 700; margin-bottom: 0.5rem; }
+.wl-tip-h { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #7FB2E0; margin-top: 0.55rem; }
+.wl-tip p { margin: 0.15rem 0 0; font-size: 0.82rem; font-weight: 400; line-height: 1.45; color: rgba(255, 255, 255, 0.88); }
+.wl-tip .wl-tip-note { margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px solid rgba(255, 255, 255, 0.16); font-size: 0.74rem; color: rgba(255, 255, 255, 0.62); }
+@media (prefers-reduced-motion: reduce) { .wl-tip { transition: none; transform: none; } }

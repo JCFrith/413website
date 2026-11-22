@@ -720,6 +720,41 @@ function init(root) {
     { tag: 'COPE',   field: 'Electrical',       value: 'Main panel',               at: () => [-5.6, 2.02, PANEL_Z - 0.21],     on: [0.897, 0.930], off: [70, -50] },
     { tag: 'Thermal', field: 'Panel scan',      value: 'Breaker running hot',      at: () => [HOT.x, HOT.y, HOT.z],            on: [0.944, 0.979], off: [-90, -70] },
   ];
+  // Plain-language help for each field: what it is, and how it is captured on site.
+  const TIPS = {
+    'Exterior walls': ['What the outside walls are made of. Here, one layer of brick over concrete block (CMU). The brick is a facing. The block behind it is what holds the building up.',
+      'Recorded from outside, then confirmed at door and window openings, where the thickness of the wall can be seen.'],
+    'Roof equipment': ['Heating and cooling units that sit on the roof. Anything mounted on a roof is exposed to wind and hail, so it is listed.',
+      'Photographed and counted from the roof or from aerial photos, including how each unit is mounted.'],
+    'Windows': ['The kind of glass in the building. Storefront glazing means large fixed panes held in metal frames.',
+      'Each side of the building is photographed and the type of opening is noted.'],
+    'Door openings': ['The kind of exterior doors. Here, a pair of glass doors in a metal frame.',
+      'Each exterior door is photographed and its type is noted.'],
+    'Interior wall': ['The finish on the inside face of the wall. Drywall is the painted board found in most buildings. It covers the structure and does not hold anything up.',
+      'Noted during the walk through the inside of the building.'],
+    'Floor surface': ['The finished floor people walk on. Here, tile laid over a concrete slab.',
+      'Noted during the walk through the inside of the building.'],
+    'Wall construction': ['What actually holds the building up. CMU is concrete block. ISO 4 is an insurance industry class for masonry walls with a roof that will not burn, such as steel joists and metal deck.',
+      'Confirmed where the structure is exposed: above the ceiling, in back rooms and at wall openings.'],
+    'Foundation': ['How the walls are tied down to the foundation. Anchor bolts are steel rods set into the concrete.',
+      'Recorded only where it can be seen. Where it is hidden, it is reported as not visible.'],
+    'Roof framing': ['The structure that holds up the roof. Bar joists are light steel trusses that span from wall to wall.',
+      'Photographed from below, above the ceiling tiles or in open back rooms.'],
+    'Roof-to-wall': ['How the roof structure meets the wall. Each joist end rests on a steel plate set into the top of the block wall.',
+      'Photographed above the ceiling along the wall. It is only recorded as fastened when the fastener can be seen.'],
+    'Roof cover': ['The outer waterproof layer of the roof. Single-ply membrane is one sheet of flexible roofing, usually white, laid over the insulation.',
+      'Recorded from the roof or from aerial photos.'],
+    'Roof deck': ['The layer the roofing sits on. Metal deck is ribbed steel sheet laid across the joists.',
+      'Seen from below, above the ceiling tiles.'],
+    'Electrical': ['The breaker box that feeds power to the building.',
+      'Located and photographed with its door open and the inner cover left in place.'],
+    'Panel scan': ['A heat picture of the panel. Brighter means warmer. One breaker here reads hotter than the ones around it.',
+      'Taken with a thermal camera with the inner cover in place, so it reads the surface of the breakers, not the wiring behind them.'],
+  };
+  const TAG_NOTE = {
+    COPE: 'COPE: Construction, Occupancy, Protection, Exposure. The standard property details insurers ask for.',
+    NatCat: 'NatCat: details that matter in natural catastrophes such as wind, hail, flood and earthquake.',
+  };
   const layer = document.createElement('div');
   layer.className = 'walk-label-layer';
   layer.setAttribute('aria-hidden', 'true');
@@ -728,10 +763,35 @@ function init(root) {
     const el = document.createElement('div');
     el.className = 'walk-label';
     el.innerHTML = '<i class="wl-line"></i><i class="wl-dot"></i><div class="wl-chip"><div class="wl-top"><span class="wl-tag wl-' +
-      L.tag.toLowerCase() + '">' + L.tag + '</span><span class="wl-field">' + L.field + '</span></div><div class="wl-value">' + L.value + '</div></div>';
+      L.tag.toLowerCase() + '">' + L.tag + '</span><span class="wl-field">' + L.field + '</span></div><div class="wl-value">' + L.value + '<span class="wl-i">i</span></div>' +
+      '<div class="wl-tip"><div class="wl-tip-title">' + L.field + ': ' + L.value + '</div>' +
+      '<div class="wl-tip-h">What it is</div><p>' + TIPS[L.field][0] + '</p>' +
+      '<div class="wl-tip-h">How it is captured</div><p>' + TIPS[L.field][1] + '</p>' +
+      (TAG_NOTE[L.tag] ? '<p class="wl-tip-note">' + TAG_NOTE[L.tag] + '</p>' : '') + '</div></div>';
     layer.appendChild(el);
     L.el = el; L.line = el.children[0]; L.dot = el.children[1]; L.chip = el.children[2]; L.shown = false;
+    L.tip = L.chip.querySelector('.wl-tip');
+    // mouse: open on hover. touch and pen: tap to toggle.
+    L.chip.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') openTip(L); });
+    L.chip.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && openL === L) openTip(null); });
+    L.chip.addEventListener('click', () => { if (!matchMedia('(hover: hover) and (pointer: fine)').matches) openTip(openL === L ? null : L); });
   }
+  let openL = null;
+  function openTip(L) {
+    if (openL && openL !== L) openL.el.classList.remove('is-open');
+    openL = L;
+    if (L) { L.el.classList.add('is-open'); placeTip(L); }
+  }
+  // keep the help panel inside the stage: below its tag when there is room, otherwise above
+  function placeTip(L) {
+    const tw = L.tip.offsetWidth, th = L.tip.offsetHeight;
+    const below = L.cy + L.h + 8 + th <= stageH - 8, above = L.cy - 8 - th >= 8;
+    const up = !below && above;
+    L.tip.style.top = up ? 'auto' : (L.h + 8) + 'px';
+    L.tip.style.bottom = up ? (L.h + 8) + 'px' : 'auto';
+    L.tip.style.left = (Math.min(Math.max(L.cx, 8), Math.max(8, stageW - tw - 8)) - Math.round(L.cx)) + 'px';
+  }
+  document.addEventListener('pointerdown', (e) => { if (openL && !openL.chip.contains(e.target)) openTip(null); });
   let stageW = 1, stageH = 1;
   function measureLabels() {
     stageW = stage.clientWidth; stageH = stage.clientHeight;
@@ -755,6 +815,7 @@ function init(root) {
       }
       if (o <= 0.001) {
         if (L.shown) { L.shown = false; L.el.style.opacity = 0; L.el.style.visibility = 'hidden'; }
+        if (openL === L) openTip(null);
         continue;
       }
       L.o = o; L.sx = sx; L.sy = sy;
@@ -787,6 +848,7 @@ function init(root) {
       L.el.style.opacity = L.o;
       if (!L.shown) { L.shown = true; L.el.style.visibility = 'visible'; }
     }
+    if (openL) placeTip(openL);
   }
 
   const STEPS = [
