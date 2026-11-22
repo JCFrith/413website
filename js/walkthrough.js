@@ -1000,6 +1000,11 @@ function init(root) {
   }
   if (btnPrev) btnPrev.addEventListener('click', () => go(-1));
   if (btnNext) btnNext.addEventListener('click', () => go(1));
+  const btnSkip = root.querySelector('[data-walk-skip]');
+  if (btnSkip) btnSkip.addEventListener('click', () => {
+    stopTween();
+    window.scrollTo({ top: docTop() + root.offsetHeight - navTop(), behavior: 'instant' });
+  });
   window.addEventListener('wheel', stopTween, { passive: true });
   window.addEventListener('touchstart', stopTween, { passive: true });
   window.addEventListener('keydown', (e) => {
@@ -1019,9 +1024,13 @@ function init(root) {
   resize();
   readScroll();
   current = target;
+  // draw the first frame now, then fade the live scene in over the poster image
+  update(current);
+  renderer.render(scene, camera);
   needsRender = true;
   kick();
   root.classList.add('walk-ready');
+  requestAnimationFrame(() => root.classList.add('walk-live'));
 
   /* ---------- debug hooks used for automated checks ---------- */
   window.__walk = {

@@ -53,3 +53,11 @@ favicon.ico, favicon-32.png, apple-touch-icon.png   browser and home-screen icon
 4. Commit and push.
 
 The nav fits nine items at the current container width. A tenth needs a layout change, not just another link.
+
+## Walkthrough placement
+
+- The full walkthrough sits on `what-we-collect.html` directly below the hero (`#walkthrough`).
+- `index.html` carries a one-screen teaser below the hero that links to it. The teaser is a still image, so the home page loads none of the 3D code.
+- `image/walkthrough-poster.webp` and `-poster-tall.webp` are stills of the opening shot shown while the live scene starts. Re-render them if the building or opening camera changes.
+- `js/vendor/` is cached for a year. If the 3D library is ever updated, give the file a new name.
+- `walkthrough-test.html` is the unlisted working copy.

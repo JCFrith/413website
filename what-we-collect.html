@@ -24,6 +24,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/walkthrough.css">
+  <link rel="modulepreload" href="js/vendor/three.module.min.js">
   <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__site413)document.documentElement.classList.remove("js")},3000);</script>
 </head>
 <body>
@@ -63,6 +65,50 @@
     </div>
   </div>
 </header>
+
+<section class="walk" id="walkthrough" data-walkthrough aria-label="Building walkthrough">
+  <div class="walk-stage">
+    <picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset="image/walkthrough-poster-tall.webp">
+      <img class="walk-poster" src="image/walkthrough-poster.webp" alt="" width="1600" height="800" decoding="async">
+    </picture>
+    <canvas class="walk-canvas" aria-hidden="true"></canvas>
+    <div class="walk-black" aria-hidden="true"></div>
+    <div class="walk-intro">
+      <div class="eyebrow on-dark">Field Walkthrough</div>
+      <h2>Walk Through a Survey</h2>
+      <p>Scroll, or use the arrows, to move through the building. Hover over or tap any tag for a plain-language explanation.</p>
+    </div>
+    <div class="walk-hud">
+      <div class="walk-hud-row">
+        <div class="walk-readout" aria-hidden="true">
+          <div class="walk-step"><span data-walk-num>01 / 07</span><span data-walk-name>Approach</span></div>
+        </div>
+        <div class="walk-nav" role="group" aria-label="Walkthrough steps">
+          <button type="button" class="walk-arrow" data-walk-prev aria-label="Previous step" disabled>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="walk-arrow" data-walk-next aria-label="Next step">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="walk-bar" aria-hidden="true"><i data-walk-bar></i></div>
+      <span class="walk-sr" aria-live="polite" data-walk-live></span>
+    </div>
+    <button type="button" class="walk-skip" data-walk-skip>Skip walkthrough</button>
+    <p class="walk-fallback" hidden>This walkthrough needs WebGL, which this browser has turned off.</p>
+    <p class="walk-sr">An animated walkthrough of a commercial building: from an aerial view, through the front door, behind the drywall to the masonry wall and its foundation connection, up through the ceiling to the roof structure and roof assembly, then to the electrical panel and a thermal view of its breakers. Labelled along the way: exterior walls, brick veneer over CMU, ISO 4; storefront glazing; glass entry doors; interior wall, drywall; floor surface, tile; anchor-bolt foundation connection; steel bar joists on bearing plates; metal deck; single-ply membrane; roof mounted units; main electrical panel.</p>
+  </div>
+</section>
+
+<section class="band-black on-dark" style="padding: 4rem 0;">
+  <div class="container">
+    <div class="section-head centered" style="margin-bottom: 0;">
+      <p class="mx-auto">Every tag in the walkthrough is a field in the dataset we deliver. The full list of what we capture is below.</p>
+    </div>
+  </div>
+</section>
 
 <section>
   <div class="container">
@@ -214,6 +260,7 @@
     </div>
   </div>
 </footer>
+<script type="module" src="js/walkthrough.js"></script>
 <script src="js/site.js" defer></script>
 </body>
 </html>

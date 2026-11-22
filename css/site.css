@@ -787,3 +787,10 @@ footer { padding: 4.5rem 0 3rem; background: var(--black); }
   white-space: nowrap;
 }
 .schema-note { font-size: 0.82rem; opacity: 0.75; margin-top: 1.1rem; }
+
+/* Home page: still from the survey walkthrough, linking to it. */
+.teaser-shot { display: block; border: 1px solid var(--border-dark); border-radius: var(--radius); overflow: hidden; transition: border-color 200ms ease; }
+.teaser-shot img { display: block; width: 100%; height: auto; }
+.teaser-shot:active { transform: scale(0.99); }
+@media (hover: hover) and (pointer: fine) { .teaser-shot:hover { border-color: rgba(255, 255, 255, 0.45); } }
+@media (min-width: 900px) { .teaser-grid { grid-template-columns: 0.8fr 1.2fr; } }
