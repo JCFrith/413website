@@ -4,6 +4,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/image/Sample_Survey.pdf",
+      "destination": "/image/Sample_Survey-v2.pdf",
+      "permanent": false
+    },
+    {
       "source": "/cope-data-collection",
       "destination": "/what-we-collect.html",
       "permanent": true

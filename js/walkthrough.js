@@ -1179,7 +1179,8 @@ function init(root) {
   /* ---------- data labels, pinned to the component they describe ----------
      at: point in the world (functions follow moving parts). on: window along the walk. off: where the tag sits from its dot, px.
      narrow: on a phone, park the tag at the left or right edge at this height (share of the stage), clear of the building;
-     a third number is the point along the walk where the tag starts moving there. */
+     a third number is the point along the walk where the tag starts moving there.
+     lead: phones hide the field name to save space; this keeps it, for values that do not say what they are ("Occupancy: Restaurant"). */
   let labelU = 0;
   const mix3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   const LABELS = [
@@ -1188,11 +1189,11 @@ function init(root) {
     { tag: 'NatCat', field: 'Windows',          value: 'Storefront glazing',       at: () => [2.9, 1.7, 11.0],                 on: [0.065, 0.200], off: [70, 60], narrow: ['r', 0.64] },
     { tag: 'NatCat', field: 'Door openings',    value: 'Glass entry',              at: () => [-2.5, 2.25, 11.0],               on: [0.075, 0.236], off: [-60, 54], narrow: ['l', 0.72] },
     { tag: 'COPE',   field: 'Interior wall',    value: 'Drywall',                  at: () => [-5.64, 1.9, 2.6 + 3.4 * ease(seg(labelU, 0.295, 0.335))], on: [0.250, 0.352], off: [60, -64] },
-    { tag: 'COPE',   field: 'Occupancy',        value: 'Restaurant',               at: () => [0.4, 2.1, 1.8],                  on: [0.258, 0.322], off: [70, 70] },
+    { tag: 'COPE',   field: 'Occupancy',        value: 'Restaurant',               at: () => mix3([0.4, 2.1, 1.8], [-1.6, 2.1, 1.8], ease(seg(labelU, 0.285, 0.315))), on: [0.236, 0.318], off: [70, 70], lead: true },
     { tag: 'COPE',   field: 'Floor surface',    value: 'Tile',                     at: () => [-3.0, 0.02, 4.4],                on: [0.264, 0.326], off: [80, 40] },
     { tag: 'COPE',   field: 'Wall construction', value: 'CMU, ISO 4',              at: () => [-5.7, 1.3, 4.75],                on: [0.395, 0.474], off: [80, -60] },
     { tag: 'NatCat', field: 'Foundation',       value: 'Anchor bolts',             at: () => [-5.71, 0.2, 5.9],                on: [0.436, 0.486], off: [-90, 40] },
-    { tag: 'COPE',   field: 'Fire protection',  value: 'Automatic sprinklers',     at: () => [-4.4, 2.86, 3.75],               on: [0.482, 0.538], off: [70, 60], tip: 'Sprinklers' },
+    { tag: 'COPE',   field: 'Fire protection',  value: 'Automatic sprinklers',     at: () => [-4.4, 2.86, 3.75],               on: [0.482, 0.578], off: [70, 60], tip: 'Sprinklers' },
     { tag: 'COPE',   field: 'Roof framing',     value: 'Steel bar joists',         at: () => [-3.4, 3.61, 4.5],                on: [0.520, 0.604], off: [90, 60] },
     { tag: 'NatCat', field: 'Roof-to-wall',     value: 'Joist seat, bearing plate', at: () => [-5.58, 4.04, 4.5],              on: [0.532, 0.600], off: [-70, 40] },
     { tag: 'NatCat', field: 'Roof equipment',   value: 'Roof mounted unit',        at: () => [2.3, rtus.position.y + 1.5, -1.6], on: [0.738, 0.815], off: [70, -50], narrow: ['r', 0.22] },
@@ -1267,7 +1268,7 @@ function init(root) {
     const el = document.createElement('div'), tip = TIPS[L.tip || L.field];
     el.className = 'walk-label';
     el.innerHTML = '<i class="wl-line"></i><i class="wl-dot"></i><div class="wl-chip"><div class="wl-top"><span class="wl-tag wl-' +
-      L.tag.toLowerCase() + '">' + L.tag + '</span><span class="wl-field">' + L.field + '</span></div><div class="wl-value">' + L.value + '<span class="wl-i">i</span></div>' +
+      L.tag.toLowerCase() + '">' + L.tag + '</span><span class="wl-field">' + L.field + '</span></div><div class="wl-value">' + (L.lead ? '<span class="wl-lead">' + L.field + ': </span>' : '') + L.value + '<span class="wl-i">i</span></div>' +
       '<div class="wl-tip"><div class="wl-tip-title">' + L.field + ': ' + L.value + '</div>' +
       '<div class="wl-tip-h">What it is</div><p>' + tip[0] + '</p>' +
       '<div class="wl-tip-h">How it is captured</div><p>' + tip[1] + '</p>' +
