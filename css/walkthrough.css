@@ -30,6 +30,7 @@
 .walk-intro {
   position: absolute;
   left: clamp(1.25rem, 4vw, 3rem);
+  right: clamp(1.25rem, 4vw, 3rem);
   top: clamp(1.25rem, 4vh, 2.5rem);
   max-width: 30rem;
   pointer-events: none;
