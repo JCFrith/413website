@@ -41,7 +41,9 @@ favicon.ico, favicon-32.png, apple-touch-icon.png   browser and home-screen icon
 
 `walkthrough-test.html` is an unlisted, noindex test page for a scroll-driven 3D building walkthrough. It is not in the nav or the sitemap.
 
-- `js/walkthrough.js` holds the scene, the camera keyframes and every animation, all driven by one scroll-progress number.
+- `js/walkthrough.js` holds the scene, the camera keyframes and every animation, all driven by one number: position along the walk, 0 to `LEN` (1.08). One unit is ten screens of scroll, so the height in `css/walkthrough.css` has to match (`1080vh`).
+- `KF` is the camera path, `LABELS` the tags and when each one shows, `TIPS` the plain-language text behind each tag, `STEPS` the eight stops the arrows and the segmented bar go to.
+- After moving anything, open the page and run `__walk.collisions()` in the browser console. It walks the whole path and lists every spot where the camera would be inside something. An empty list is a pass.
 - `css/walkthrough.css` holds the sticky stage and the on-screen step readout.
 - `js/vendor/three.module.min.js` is three.js r170 (MIT), vendored so the page has no third-party runtime dependency.
 
@@ -58,6 +60,6 @@ The nav fits nine items at the current container width. A tenth needs a layout c
 
 - The full walkthrough sits on `what-we-collect.html` directly below the hero (`#walkthrough`).
 - `index.html` carries a one-screen teaser below the hero that links to it. The teaser is a still image, so the home page loads none of the 3D code.
-- `image/walkthrough-poster.webp` and `-poster-tall.webp` are stills of the opening shot shown while the live scene starts. Re-render them if the building or opening camera changes.
+- `image/walkthrough-poster-v2.webp` and `-poster-tall-v2.webp` are stills of the opening shot shown while the live scene starts, and `walkthrough-teaser-v2.webp` is the home page still. Re-render them if the building or opening camera changes, and give them a new version number, because images are cached for a year.
 - `js/vendor/` is cached for a year. If the 3D library is ever updated, give the file a new name.
 - `walkthrough-test.html` is the unlisted working copy.

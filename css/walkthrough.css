@@ -1,8 +1,8 @@
-/* Scroll-driven building walkthrough (test page). Loaded after site.css. */
+/* Scroll-driven building walkthrough. Loaded after site.css. */
 
 .walk {
   position: relative;
-  height: 1000vh;            /* scroll distance for the whole sequence */
+  height: 1080vh;            /* scroll distance for the whole sequence; matches LEN in walkthrough.js */
   padding: 0;                /* site.css pads every <section>; the stage must start at the top */
   background: var(--black);
 }
@@ -43,6 +43,7 @@
 
 .walk-hud {
   position: absolute;
+  isolation: isolate;        /* keeps the scrim behind the readout but in front of the scene */
   left: clamp(1.25rem, 4vw, 3rem);
   right: clamp(1.25rem, 4vw, 3rem);
   bottom: clamp(1.25rem, 4vh, 2.5rem);
@@ -56,7 +57,7 @@
   font-weight: 700;
 }
 .walk-step [data-walk-num] {
-  font-size: 0.72rem; letter-spacing: 0.14em; color: #7FB2E0;
+  font-size: 0.72rem; letter-spacing: 0.14em; color: #A9CDEE;
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .walk-step [data-walk-name] { font-size: 1.15rem; letter-spacing: -0.01em; }
@@ -79,23 +80,35 @@
   .walk-arrow:not(:disabled):hover { border-color: #7FB2E0; background: rgba(59, 121, 180, 0.3); }
 }
 @media (prefers-reduced-motion: reduce) { .walk-arrow:active { transform: none; } }
-.walk-bar {
-  margin-top: 0.9rem;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.14);
+/* Progress bar: one segment per step, each a button that jumps there. */
+.walk-bar { display: flex; gap: 4px; margin-top: 0.35rem; pointer-events: auto; }
+.walk-seg {
+  position: relative; flex: 1 1 0; min-width: 0; height: 28px; padding: 0;
+  background: none; border: 0; cursor: pointer;
 }
-.walk-bar i {
-  display: block; height: 100%;
-  background: var(--blue);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
+.walk-seg::before, .walk-seg i {
+  content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 3px; border-radius: 2px;
+}
+.walk-seg::before { background: rgba(255, 255, 255, 0.28); }
+.walk-seg i { background: #5C9AD3; transform: scaleX(0); transform-origin: 0 50%; }
+.walk-seg-name {
+  position: absolute; left: 0; bottom: 100%; padding: 0.3rem 0.55rem;
+  font: 600 0.74rem/1.2 var(--font); white-space: nowrap; color: var(--white);
+  background: #0A0A0A; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: var(--radius);
+  opacity: 0; visibility: hidden; pointer-events: none;
+}
+.walk-seg:nth-last-child(-n+2) .walk-seg-name { left: auto; right: 0; }
+.walk-seg:focus-visible { outline: 2px solid var(--focus-on-dark); outline-offset: 2px; border-radius: 3px; }
+.walk-seg:focus-visible .walk-seg-name { opacity: 1; visibility: visible; }
+@media (hover: hover) and (pointer: fine) {
+  .walk-seg:hover::before { background: rgba(255, 255, 255, 0.6); }
+  .walk-seg:hover .walk-seg-name { opacity: 1; visibility: visible; }
 }
 
 .walk-fallback {
-  position: absolute; inset: 0;
-  display: grid; place-items: center;
-  padding: 2rem; margin: 0;
-  color: var(--muted-on-dark); text-align: center;
+  position: absolute; left: clamp(1.25rem, 3.4vw, 3rem); bottom: 2.4rem; max-width: 30rem; margin: 0;
+  padding: 0.7rem 0.95rem; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 6px;
+  background: rgba(10, 10, 10, 0.88); color: var(--white); font-size: 0.95rem;
 }
 .walk-fallback[hidden] { display: none; }
 .walk-nogl .walk-hud, .walk-nogl .walk-intro { display: none; }
@@ -140,7 +153,9 @@
   .wl-value { font-size: 0.9rem; }
 }
 /* Phones: one line per tag so the building stays visible behind them. */
+.wl-lead { display: none; }
 @media (max-width: 600px) {
+  .wl-lead { display: inline; }
   .wl-chip { display: flex; align-items: center; gap: 0.45rem; }
   .wl-field { display: none; }
   .wl-value { margin-top: 0; font-size: 0.84rem; }
@@ -149,7 +164,7 @@
 .walk-hud::before {
   content: ""; position: absolute; z-index: -1;
   left: -100vw; right: -100vw; bottom: -4rem; height: 12rem;
-  background: linear-gradient(to top, rgba(10, 10, 10, 0.78), rgba(10, 10, 10, 0));
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.86), rgba(10, 10, 10, 0.6) 45%, rgba(10, 10, 10, 0));
   pointer-events: none;
 }
 
@@ -187,7 +202,7 @@
   position: absolute; top: clamp(1rem, 3vh, 1.75rem); right: clamp(1.25rem, 4vw, 3rem);
   min-height: 44px; padding: 0 0.95rem;
   font: inherit; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em;
-  color: var(--white); background: rgba(10, 10, 10, 0.6);
+  color: var(--white); background: rgba(10, 10, 10, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.3); border-radius: var(--radius);
   cursor: pointer; transition: transform 160ms ease-out, background-color 160ms ease-out;
 }
@@ -200,3 +215,25 @@ html:not(.js) .walk-hud, html:not(.js) .walk-skip, .walk-nogl .walk-skip { displ
 @media (max-width: 600px) { .walk-intro { top: 4.6rem; } }
 
 .walk { scroll-margin-top: var(--nav-h, 76px); }
+
+/* Thermal view: spot readings and the temperature scale. */
+.walk-spot, .walk-scale { position: absolute; opacity: 0; pointer-events: none; color: var(--white); }
+.walk-spot { left: 0; top: 0; visibility: hidden; will-change: transform; }
+.walk-spot svg { display: block; }
+.walk-spot g { fill: none; }
+.walk-spot .wk { stroke: rgba(10, 10, 10, 0.85); stroke-width: 4.2; stroke-linecap: round; }
+.walk-spot .wh { stroke: var(--white); stroke-width: 1.7; }
+.walk-spot b {
+  position: absolute; left: 60px; top: 50%; transform: translateY(-50%);
+  padding: 0.2rem 0.55rem; font-size: 1.15rem; font-variant-numeric: tabular-nums;
+  background: rgba(10, 10, 10, 0.72); border-radius: 4px;
+}
+.walk-scale {
+  left: clamp(1.25rem, 4vw, 3rem); top: 50%; transform: translateY(-58%);
+  display: grid; justify-items: start; gap: 0.45rem; font-size: 0.82rem; font-variant-numeric: tabular-nums;
+}
+.walk-scale i {
+  width: 14px; height: clamp(140px, 30vh, 260px); border: 1px solid rgba(255, 255, 255, 0.7);
+  background: linear-gradient(to top, #06031A, #2C0A62 16%, #7A168A 36%, #D03A3C 56%, #F7981C 76%, #FFEC8C 92%, #FFFFFA);
+}
+@media (max-width: 600px) { .walk-scale { display: none; } .walk-spot b { font-size: 1rem; } }
