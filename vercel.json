@@ -5,17 +5,22 @@
   "redirects": [
     {
       "source": "/image/Sample_Survey.pdf",
-      "destination": "/image/Sample_Survey-v4.pdf",
+      "destination": "/image/Sample_Survey-v5.pdf",
       "permanent": false
     },
     {
       "source": "/image/Sample_Survey-v2.pdf",
-      "destination": "/image/Sample_Survey-v4.pdf",
+      "destination": "/image/Sample_Survey-v5.pdf",
       "permanent": false
     },
     {
       "source": "/image/Sample_Survey-v3.pdf",
-      "destination": "/image/Sample_Survey-v4.pdf",
+      "destination": "/image/Sample_Survey-v5.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/image/Sample_Survey-v4.pdf",
+      "destination": "/image/Sample_Survey-v5.pdf",
       "permanent": false
     },
     {
