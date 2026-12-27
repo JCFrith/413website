@@ -50,9 +50,9 @@ Clients, brokers, carriers, and risk engineers apply their own analysis. 413 Sol
 1. Portfolio ingestion. Client provides a location list. Survey templates are pre-populated via CSV, custom attributes configured, and the execution schedule built around the client's renewal, audit, or operational deadline.
 2. Field execution. Internally trained technicians deploy on concentrated burst schedules using a mobile collection platform with offline sync, GPS stamping, and photo verification at point of capture. Capture logic is enforced by the platform rather than left to individual inspector judgment.
 3. Quality control. Completed surveys are reviewed for completeness and consistency before delivery. Incomplete or ambiguous captures are flagged and resolved rather than passed through.
-4. Data delivery. Structured exports in CSV or Excel for RMIS platforms and internal databases, per-site PDF reports with full photo documentation and traceability metadata, and raw dataset access for broker submissions and carrier requirements.
+4. Data delivery. Structured exports in CSV or Excel for RMIS platforms and internal databases, per-site PDF reports with full photo documentation, survey date, and surveyor, photos with capture time and coordinates, and raw dataset access for broker submissions and carrier requirements.
 
-Typical timelines: pilots of 100 to 500 locations complete in 1 to 3 months. A 1,000-location program completes in 6 months, from signed contract to final data delivery.
+Typical timelines: pilots of 100 to 500 locations complete in 1 to 3 months. A 1,000-location program with closely spaced sites completes in 6 months, from signed contract to final data delivery. Spread-out portfolios take longer. A 1,500-location national retail program took 12 months.
 
 ## Portfolio lifecycle
 
@@ -76,7 +76,7 @@ These are the four factual distinctions. They are stated without superlatives so
 
 ## Track record
 
-- 12,900+ completed site visits across all 50 states
+- 12,000+ completed site visits across all 50 states
 - 4 portfolio programs delivered or in progress
 - National QSR portfolio: field vendor on a national program covering 10,000+ locations across all 50 states, since continued phase by phase. Phases: 250-location hurricane-zone pilot across 6 Southeast states (complete); 200 more locations in New York and Pennsylvania plus consolidation of the earlier program's records into one standardized dataset covering 9,400 locations (complete); 154 priority-region locations across Florida, California, Washington, Oregon, Texas, the East Coast south of Norfolk and Hawaii (in progress)
 - National specialty retail portfolio: 1,500 locations across all 50 states, 12 months from mobilization to delivery, complete

@@ -25,7 +25,7 @@ vercel.json     legacy URL redirects and cache headers
 sitemap.xml     must be updated when a page is added or removed
 robots.txt
 llms.txt        summary for AI crawlers
-og-image.png    social preview card, referenced by every page's og:image
+og-image-v2.png social preview card, referenced by every page's og:image
 favicon.ico, favicon-32.png, apple-touch-icon.png   browser and home-screen icons
 ```
 
@@ -34,6 +34,9 @@ favicon.ico, favicon-32.png, apple-touch-icon.png   browser and home-screen icon
 - URLs keep their `.html` extension. `cleanUrls` is off in `vercel.json` on purpose, because the sitemap and existing inbound links use the extension.
 - Legacy URLs from the previous site are redirected in `vercel.json`, not in a `_redirects` file. The Cloudflare-format `_redirects` file the old host carried was never read by Apache and did nothing.
 - Photographs and maps in `image/` are WebP. Give every `<img>` its real `width` and `height` so the page does not shift as it loads.
+- Headings go down one level at a time (`h1`, `h2`, `h3`). Use `class="h4"` or `class="h3"` when a heading should look smaller than its level.
+- Small blue text on a light background uses `--blue-dark`. `--blue` is for large numbers, buttons and lines.
+- `js/site.js` loads Vercel Web Analytics on every page and counts a click on the sample report as a visit to `/sample-report-download`. It only counts when Web Analytics is on in the Vercel project.
 - `image/` holds only files a page actually links to. Unreferenced assets are deleted rather than left in place.
 - The contact form posts through EmailJS from the browser. The key in `contact.html` is a publishable key and is public by design.
 
