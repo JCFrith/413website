@@ -19,7 +19,7 @@ Rolling back is done from the Vercel dashboard, which keeps every previous deplo
 ```
 *.html          pages, served at /<name>.html
 css/site.css    all styling
-js/site.js      scroll reveal, nav toggle, stat counters
+js/site.js      scroll reveal, menu, stat counters
 image/          only assets actually referenced by a page
 vercel.json     legacy URL redirects and cache headers
 sitemap.xml     must be updated when a page is added or removed
@@ -53,16 +53,25 @@ favicon.ico, favicon-32.png, apple-touch-icon.png   browser and home-screen icon
 ## Adding a page
 
 1. Create `<name>.html`, copying the nav and footer from an existing page.
-2. Add the link to the nav and the footer on every other page.
+2. Add the link to the footer on every other page, and to the menu group it belongs in.
 3. Add the URL to `sitemap.xml`.
 4. Commit and push.
 
-The nav fits nine items at the current container width. A tenth needs a layout change, not just another link.
+The menu is five items plus the Scope a Pilot button. How It Works and About are `<details>` groups that hold the other pages, so a new page goes inside a group instead of adding a sixth item. At 1100px and below the whole menu moves behind the toggle.
+
+## Page layout
+
+- The home page has six sections in this order: building image and headline, program numbers, one real survey record, what is and is not delivered, how it works, who it is for.
+- The survey record on the home page copies its photo and five values from the published sample report. If the report changes, change both.
+- Each fact lives on one page: delivery steps on How We Deliver, formats and field dictionary on Sample Report, program detail on Results. Other pages link there instead of repeating it.
+- The field dictionary table on `deliverables.html` turns into stacked blocks at 900px and below, so nothing scrolls sideways.
 
 ## Walkthrough placement
 
 - The full walkthrough sits on `what-we-collect.html` directly below the hero (`#walkthrough`).
-- `index.html` carries a one-screen teaser below the hero that links to it. The teaser is a still image, so the home page loads none of the 3D code.
-- `image/walkthrough-poster-v2.webp` and `-poster-tall-v2.webp` are stills of the opening shot shown while the live scene starts, and `walkthrough-teaser-v2.webp` is the home page still. Re-render them if the building or opening camera changes, and give them a new version number, because images are cached for a year.
+- The hero on `index.html` shows a still of the building that links to it, so the home page loads none of the 3D code.
+- The step readout shows "8 steps, Start" on the opening shot and "8 steps, Complete" on the closing screen (`data-walk-end`), which carries the sample report button.
+- `lead: true` on an entry in `LABELS` shows the field name on phones, where only the value is shown otherwise. Use it when the value alone is unclear.
+- `image/walkthrough-poster-v2.webp` and `-poster-tall-v2.webp` are stills of the opening shot shown while the live scene starts, and `walkthrough-teaser-v3.webp` and `walkthrough-teaser-phone-v3.webp` are the home page stills. Re-render them if the building or opening camera changes, and give them a new version number, because images are cached for a year.
 - `js/vendor/` is cached for a year. If the 3D library is ever updated, give the file a new name.
 - `walkthrough-test.html` is the unlisted working copy.

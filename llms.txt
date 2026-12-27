@@ -109,7 +109,7 @@ Founded and led by a former United States Marine Corps infantryman (2004 to 2010
 - [Portfolio Lifecycle](https://413solution.com/portfolio-lifecycle.html): The four-phase model, Establish, Maintain, Update and Respond, and why a baseline comes first.
 - [What We Collect](https://413solution.com/what-we-collect.html): Complete list of data domains and captured attributes.
 - [How We Deliver](https://413solution.com/how-we-deliver.html): The four-stage pipeline from portfolio ingestion to structured data delivery, field team model, and coverage.
-- [Deliverables](https://413solution.com/deliverables.html): Per-site PDF reports, structured data exports, and photo documentation formats.
+- [Sample Report](https://413solution.com/deliverables.html): Redacted sample survey, field dictionary, per-site PDF reports, structured data exports, and photo documentation formats.
 - [Who It's For](https://413solution.com/who-its-for.html): Use cases by buyer type including operators, carriers, brokers, and risk engineers.
 - [Results](https://413solution.com/results.html): Portfolio program case studies with scope, timeline, and status.
 - [About](https://413solution.com/about.html): Company origin, founder background, SDVOSB certification, and scope boundaries.

@@ -38,15 +38,25 @@
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="site-menu">
-      <a href="standard.html">The Standard</a>
-      <a href="portfolio-lifecycle.html">Lifecycle</a>
       <a href="what-we-collect.html">What We Collect</a>
-      <a href="how-we-deliver.html" class="active">How We Deliver</a>
-      <a href="deliverables.html">Deliverables</a>
-      <a href="who-its-for.html">Who It's For</a>
+      <details class="nav-group" name="menu">
+        <summary class="active">How It Works</summary>
+        <div class="nav-panel">
+          <a href="standard.html">The Standard</a>
+          <a class="active" href="how-we-deliver.html" aria-current="page">How We Deliver</a>
+          <a href="portfolio-lifecycle.html">Lifecycle</a>
+        </div>
+      </details>
+      <a href="deliverables.html">Sample Report</a>
       <a href="results.html">Results</a>
-      <a href="about.html">About</a>
-      <a class="nav-cta" href="contact.html">Contact</a>
+      <details class="nav-group" name="menu">
+        <summary>About</summary>
+        <div class="nav-panel">
+          <a href="about.html">About 413 Solution</a>
+          <a href="who-its-for.html">Who It's For</a>
+        </div>
+      </details>
+      <a class="nav-cta" href="contact.html">Scope a Pilot</a>
     </div>
   </div>
 </nav>
@@ -58,10 +68,7 @@
     <div class="hero-inner">
       <div class="eyebrow reveal on-dark">Delivery Pipeline</div>
       <h1 class="reveal" style="--d:80ms">From Location List to Verified Data</h1>
-      <p class="lede reveal" style="--d:160ms">A closed-loop process from portfolio ingestion through field execution to structured data delivery. One methodology, one standard, every location.</p>
-      <div class="meta-strip reveal" style="--d:250ms">
-  <span>Field-Verified</span><span>GPS-Stamped</span><span>Timestamped</span><span>Chain of Custody</span>
-</div>
+      <p class="lede reveal" style="--d:160ms">Four steps, all run by 413 Solution. No handoffs to outside inspection networks and no interpretation gaps between teams.</p>
     </div>
   </div>
 </header>
@@ -69,9 +76,7 @@
 <section>
   <div class="container">
     <div class="section-head reveal">
-      <div class="eyebrow">The Pipeline</div>
       <h2>We Own the Process From Intake to Output</h2>
-      <p>No handoffs to outside inspection networks, no interpretation gaps between teams, no variability across geographies.</p>
     </div>
     <div class="timeline">
       <div class="step reveal">
@@ -87,7 +92,7 @@
         <div class="step-body">
           <h3>Field Execution</h3>
           <p>Internally trained field technicians deploy on burst schedules, capturing every data point on site using a mobile collection platform with offline sync, GPS stamping, and photo verification at point of capture.</p>
-          <ul><li>Standardized capture logic enforced by the platform, not left to inspector judgment</li><li>Electrical panel thermal scans where in scope, surface readings disclosed</li><li>Every attribute tied to inspector, timestamp, and visit ID</li><li>Offline-capable, no connectivity dependency in the field</li></ul>
+          <ul><li>Standardized capture logic enforced by the platform, not left to inspector judgment</li><li>Electrical panel thermal scans where in scope, surface readings disclosed</li><li>Every attribute tied to inspector, timestamp, and visit ID</li></ul>
         </div>
       </div>
       <div class="step reveal">
@@ -102,7 +107,7 @@
         <div class="step-num">4</div>
         <div class="step-body">
           <h3>Data Delivery</h3>
-          <p>Verified data delivered in structured formats ready for your existing workflows. No reformatting, no manual cleanup, no interpretation layer between the field and your team.</p>
+          <p>Verified data delivered in structured formats ready for your existing workflows. No reformatting and no manual cleanup.</p>
           <ul><li>Structured data exports (CSV, Excel) for RMIS and internal databases</li><li>Per-site PDF reports with full photo documentation, survey date, and surveyor</li><li>Raw dataset access for broker submissions and carrier requirements</li></ul>
         </div>
       </div>
@@ -113,15 +118,13 @@
 <section class="band-light">
   <div class="container">
     <div class="section-head reveal">
-      <div class="eyebrow">Field Teams</div>
       <h2>Our Field Teams</h2>
-      <p>Every technician is recruited, trained, and dispatched by 413 Solution directly. No third-party inspection networks, no gig platforms. Every technician is trained to one controlled methodology before they enter the field.</p>
+      <p>Every technician is recruited, trained, and dispatched by 413 Solution directly. No third-party inspection networks, no gig platforms.</p>
     </div>
-    <div class="grid-2">
-      <div class="card tick reveal" style="--d:0ms"><h3 class="h4">Internally Trained</h3><p>Every technician is trained on the full survey protocol, equipment operation (including thermal cameras), and data capture standards before deployment. Training is conducted by 413 Solution, not outsourced.</p></div>
-      <div class="card tick reveal" style="--d:90ms"><h3 class="h4">Single Methodology</h3><p>The capture logic is built into the collection platform. Technicians execute the same standardized workflow at every location, eliminating interpretation variance across inspectors and geographies.</p></div>
-      <div class="card tick reveal" style="--d:0ms"><h3 class="h4">Burst Deployment</h3><p>Field teams deploy on concentrated schedules optimized for portfolio coverage. A fly-in/out execution model allows rapid nationwide deployment without maintaining permanent regional offices. Pilots of 100 to 500 locations typically complete in 1 to 3 months. A 1,000-location program with closely spaced sites typically completes in 6 months, from signed contract to final data delivery. Spread-out portfolios take longer.</p></div>
-      <div class="card tick reveal" style="--d:90ms"><h3 class="h4">Chain of Evidence</h3><p>Every data point is traceable to a specific technician, visit, timestamp, and GPS coordinate. The same evidence integrity standard used in law enforcement documentation, applied to commercial property data.</p></div>
+    <div class="grid-3">
+      <div class="card tick reveal" style="--d:0ms"><h3 class="h4">Internally Trained</h3><p>Training covers the full survey protocol, equipment operation including thermal cameras, and data capture standards. It is finished before deployment and run by 413 Solution, not outsourced.</p></div>
+      <div class="card tick reveal" style="--d:0ms"><h3 class="h4">Burst Deployment</h3><p>Teams fly in and out on concentrated schedules, with no permanent regional offices. Pilots of 100 to 500 locations typically complete in 1 to 3 months. A 1,000-location program with closely spaced sites typically completes in 6 months, from signed contract to final data delivery. Spread-out portfolios take longer.</p></div>
+      <div class="card tick reveal" style="--d:90ms"><h3 class="h4">Chain of Evidence</h3><p>Every data point is traceable to a specific technician, visit, timestamp, and GPS coordinate. The discipline comes from law enforcement evidence handling.</p></div>
     </div>
   </div>
 </section>
@@ -130,9 +133,8 @@
   <div class="container">
     <div class="grid-2" style="align-items: center; gap: 3.5rem;">
       <div class="reveal">
-        <div class="eyebrow">Coverage</div>
         <h2>Nationwide Coverage, Consistent Execution</h2>
-        <p>Our delivery model is built for portfolios with extreme geographic diversity. Remote locations receive the same protocol, the same equipment, and the same data quality as primary metro hubs.</p>
+        <p>Built for portfolios spread across every region, including the locations no regional vendor wants to reach.</p>
         <ul class="check-list" style="margin-top: 1.4rem;">
           <li style="color: var(--white); border-color: var(--border-dark);">Nationwide deployment across all 50 states</li>
           <li style="color: var(--white); border-color: var(--border-dark);">Synchronized reporting windows across the full portfolio</li>
@@ -147,29 +149,11 @@
   </div>
 </section>
 
-<section>
-  <div class="container">
-    <div class="section-head centered reveal">
-      <div class="eyebrow">Output</div>
-      <h2>What You Receive</h2>
-      <p class="mx-auto">Every engagement produces a complete, structured dataset. Not a stack of PDFs to sort through manually.</p>
-    </div>
-    <div class="grid-3">
-      <div class="card tick reveal" style="--d:0ms"><h3 class="h4">Structured Data Export</h3><p>Full dataset in CSV or Excel format with every captured attribute, ready for import into RMIS platforms, internal databases, or broker submission workflows.</p></div>
-      <div class="card tick reveal" style="--d:100ms"><h3 class="h4">Per-Site PDF Reports</h3><p>Individual property reports with all captured data, photo documentation, thermal imaging results, survey date, and surveyor.</p></div>
-      <div class="card tick reveal" style="--d:200ms"><h3 class="h4">Photo Documentation</h3><p>High-resolution, GPS-stamped, timestamped photography for every captured attribute, organized by location and linked to the corresponding data fields. Capture time and coordinates come with each photo.</p></div>
-    </div>
-    <div class="text-center" style="margin-top: 2.6rem;">
-      <a href="deliverables.html" class="btn btn-outline">See a Sample Deliverable</a>
-    </div>
-  </div>
-</section>
-
 <section class="band-light close-cta">
   <div class="container reveal">
     <h2>One process. One standard. Every location in your portfolio.</h2>
     <div class="actions">
-      <a href="who-its-for.html" class="btn btn-primary">Who It's For</a>
+      <a href="deliverables.html" class="btn btn-primary">See the Sample Report</a>
       <a href="contact.html" class="btn btn-outline">Scope a Pilot</a>
     </div>
   </div>
@@ -193,7 +177,7 @@
         <a href="portfolio-lifecycle.html">Portfolio Lifecycle</a>
         <a href="what-we-collect.html">What We Collect</a>
         <a href="how-we-deliver.html">How We Deliver</a>
-        <a href="deliverables.html">Deliverables</a>
+        <a href="deliverables.html">Sample Report</a>
         <a href="who-its-for.html">Who It's For</a>
         <a href="results.html">Results</a>
         <a href="about.html">About</a>

@@ -15,6 +15,7 @@ function init(root) {
   const hudNum = root.querySelector('[data-walk-num]');
   const hudName = root.querySelector('[data-walk-name]');
   const hudBar = root.querySelector('[data-walk-bar]');
+  const end = root.querySelector('[data-walk-end]');
   const fallback = root.querySelector('.walk-fallback');
   const btnPrev = root.querySelector('[data-walk-prev]');
   const btnNext = root.querySelector('[data-walk-next]');
@@ -1188,21 +1189,21 @@ function init(root) {
     { tag: 'NatCat', field: 'Roof equipment',   value: 'Roof mounted unit',        at: () => [1.6, rtus.position.y + 1.5, 6.9], on: [0.055, 0.135], off: [60, -64], narrow: ['r', 0.24] },
     { tag: 'NatCat', field: 'Windows',          value: 'Storefront glazing',       at: () => [2.9, 1.7, 11.0],                 on: [0.065, 0.200], off: [70, 60], narrow: ['r', 0.64] },
     { tag: 'NatCat', field: 'Door openings',    value: 'Glass entry',              at: () => [-2.5, 2.25, 11.0],               on: [0.075, 0.236], off: [-60, 54], narrow: ['l', 0.72] },
-    { tag: 'COPE',   field: 'Interior wall',    value: 'Drywall',                  at: () => [-5.64, 1.9, 2.6 + 3.4 * ease(seg(labelU, 0.295, 0.335))], on: [0.250, 0.352], off: [60, -64] },
+    { tag: 'COPE',   field: 'Interior wall',    value: 'Drywall',                  at: () => [-5.64, 1.9, 2.6 + 3.4 * ease(seg(labelU, 0.295, 0.335))], on: [0.250, 0.352], off: [60, -64], lead: true },
     { tag: 'COPE',   field: 'Occupancy',        value: 'Restaurant',               at: () => mix3([0.4, 2.1, 1.8], [-1.6, 2.1, 1.8], ease(seg(labelU, 0.285, 0.315))), on: [0.236, 0.318], off: [70, 70], lead: true },
-    { tag: 'COPE',   field: 'Floor surface',    value: 'Tile',                     at: () => [-3.0, 0.02, 4.4],                on: [0.264, 0.326], off: [80, 40] },
-    { tag: 'COPE',   field: 'Wall construction', value: 'CMU, ISO 4',              at: () => [-5.7, 1.3, 4.75],                on: [0.395, 0.474], off: [80, -60] },
-    { tag: 'NatCat', field: 'Foundation',       value: 'Anchor bolts',             at: () => [-5.71, 0.2, 5.9],                on: [0.436, 0.486], off: [-90, 40] },
+    { tag: 'COPE',   field: 'Floor surface',    value: 'Tile',                     at: () => [-3.0, 0.02, 4.4],                on: [0.264, 0.326], off: [80, 40], lead: true },
+    { tag: 'COPE',   field: 'Wall construction', value: 'CMU, ISO 4',              at: () => [-5.7, 1.3, 4.75],                on: [0.395, 0.474], off: [80, -60], lead: true },
+    { tag: 'NatCat', field: 'Foundation',       value: 'Anchor bolts',             at: () => [-5.71, 0.2, 5.9],                on: [0.436, 0.486], off: [-90, 40], lead: true },
     { tag: 'COPE',   field: 'Fire protection',  value: 'Automatic sprinklers',     at: () => [-4.4, 2.86, 3.75],               on: [0.482, 0.578], off: [70, 60], tip: 'Sprinklers' },
     { tag: 'COPE',   field: 'Roof framing',     value: 'Steel bar joists',         at: () => [-3.4, 3.61, 4.5],                on: [0.520, 0.604], off: [90, 60] },
     { tag: 'NatCat', field: 'Roof-to-wall',     value: 'Joist seat, bearing plate', at: () => [-5.58, 4.04, 4.5],              on: [0.532, 0.600], off: [-70, 40] },
     { tag: 'NatCat', field: 'Roof equipment',   value: 'Roof mounted unit',        at: () => [2.3, rtus.position.y + 1.5, -1.6], on: [0.738, 0.815], off: [70, -50], narrow: ['r', 0.22] },
     { tag: 'NatCat', field: 'Roof cover',       value: 'Single-ply membrane',      at: () => [5.7, membrane.position.y + 0.2, 7.6], on: [0.744, 0.815], off: [-70, -56], narrow: ['l', 0.14] },
-    { tag: 'NatCat', field: 'Roof deck',        value: 'Metal deck',               at: () => mix3([-4.0, deck.position.y, -5.0], [5.7, deck.position.y + 0.03, 5.5], ease(seg(labelU, 0.715, 0.75))), on: [0.618, 0.815], off: [-80, 20], narrow: ['l', 0.70, 0.725] },
+    { tag: 'NatCat', field: 'Roof deck',        value: 'Metal deck',               at: () => mix3([-4.0, deck.position.y, -5.0], [5.7, deck.position.y + 0.03, 5.5], ease(seg(labelU, 0.715, 0.75))), on: [0.618, 0.815], off: [-80, 20], narrow: ['l', 0.6, 0.725] },
     { tag: 'COPE',   field: 'Roof framing',     value: 'Steel bar joists',         at: () => mix3([-2.6, 4.1, 1.5], [3.4, 4.1, -7.5], ease(seg(labelU, 0.715, 0.75))), on: [0.612, 0.815], off: [90, 26], narrow: ['r', 0.76, 0.725] },
     { tag: 'COPE',   field: 'Fire protection',  value: 'Hood suppression system',  at: () => [-1.55, 2.0, -10.06],             on: [0.868, 0.944], off: [-60, -70], tip: 'Hood' },
     { tag: 'COPE',   field: 'Fire protection',  value: 'Fire extinguisher',        at: () => [1.62, 1.3, -10.5],               on: [0.880, 0.944], off: [40, 70], tip: 'Extinguisher' },
-    { tag: 'COPE',   field: 'Electrical',       value: 'Main panel',               at: () => [-5.6, 2.02, PANEL_Z - 0.21],     on: [0.966, 1.010], off: [70, -50] },
+    { tag: 'COPE',   field: 'Electrical',       value: 'Main panel',               at: () => [-5.6, 2.02, PANEL_Z - 0.21],     on: [0.966, 1.010], off: [70, -50], lead: true },
     { tag: 'Thermal', field: 'Panel scan',      value: 'Breaker running hot',      at: () => [HOT.x, HOT.y, HOT.z],            on: [1.024, 1.059], off: [-90, -70], pin: false },
   ];
   // Plain-language help for each field: what it is, and how it is captured on site.
@@ -1387,7 +1388,7 @@ function init(root) {
 
   /* ---------- everything as a function of position along the walk ---------- */
   const lift = (obj, base, amount, u, a, b) => { obj.position.y = base + amount * ease(seg(u, a, b)); };
-  let lastStep = -1, lastPose = '';
+  let lastStep = null, lastPose = '';
 
   function update(p) {
     const u = p * LEN;
@@ -1444,11 +1445,14 @@ function init(root) {
     if (btnPrev) btnPrev.disabled = p < 0.004;
     let from = 0;
     STEPS.forEach((s, i) => { if (s.fill) s.fill.style.transform = 'scaleX(' + seg(u, from, Math.min(s.until, LEN)) + ')'; from = s.until; });
-    const si = STEPS.findIndex((s) => u < s.until);
-    if (si !== lastStep && si >= 0) {
+    if (end) { const o = ease(seg(u, 1.062, 1.078)); end.style.opacity = o; end.style.visibility = o > 0 ? 'visible' : 'hidden'; }
+    // -1: the opening shot, before the first step. STEPS.length: the closing screen, after the last one
+    const si = u < 0.03 ? -1 : end && u > 1.07 ? STEPS.length : STEPS.findIndex((s) => u < s.until);
+    const step = STEPS[si];
+    if (si !== lastStep) {
       lastStep = si;
-      if (hudNum) hudNum.textContent = String(si + 1).padStart(2, '0') + ' / ' + String(STEPS.length).padStart(2, '0');
-      if (hudName) hudName.textContent = STEPS[si].name;
+      if (hudNum) hudNum.textContent = !step ? STEPS.length + ' steps' : String(si + 1).padStart(2, '0') + ' / ' + String(STEPS.length).padStart(2, '0');
+      if (hudName) hudName.textContent = step ? step.name : si < 0 ? 'Start' : 'Complete';
       STEPS.forEach((s, i) => { if (s.btn) { if (i === si) s.btn.setAttribute('aria-current', 'step'); else s.btn.removeAttribute('aria-current'); } });
     }
   }
@@ -1541,7 +1545,8 @@ function init(root) {
     if (dir > 0) i = STEPS.findIndex((s) => s.at > here + 0.004);
     else for (let k = STEPS.length - 1; k >= 0; k--) if (STEPS[k].at < here - 0.004) { i = k; break; }
     if (i < 0 && dir < 0) { scrollToY(scrollYFor(0)); return; }                                 // before the first step: the opening shot
-    scrollToY(i >= 0 ? scrollYFor(STEPS[i].at) : docTop() + root.offsetHeight - navTop());      // past the last step: on to the next section
+    // past the last step: the closing screen first, then the next section
+    scrollToY(i >= 0 ? scrollYFor(STEPS[i].at) : end && here < LEN - 0.004 ? scrollYFor(LEN) : docTop() + root.offsetHeight - navTop());
     say(i);
   }
   if (btnPrev) btnPrev.addEventListener('click', () => go(-1));

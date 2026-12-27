@@ -40,15 +40,25 @@
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="site-menu">
-      <a href="standard.html">The Standard</a>
-      <a href="portfolio-lifecycle.html">Lifecycle</a>
-      <a href="what-we-collect.html" class="active">What We Collect</a>
-      <a href="how-we-deliver.html">How We Deliver</a>
-      <a href="deliverables.html">Deliverables</a>
-      <a href="who-its-for.html">Who It's For</a>
+      <a class="active" href="what-we-collect.html" aria-current="page">What We Collect</a>
+      <details class="nav-group" name="menu">
+        <summary>How It Works</summary>
+        <div class="nav-panel">
+          <a href="standard.html">The Standard</a>
+          <a href="how-we-deliver.html">How We Deliver</a>
+          <a href="portfolio-lifecycle.html">Lifecycle</a>
+        </div>
+      </details>
+      <a href="deliverables.html">Sample Report</a>
       <a href="results.html">Results</a>
-      <a href="about.html">About</a>
-      <a class="nav-cta" href="contact.html">Contact</a>
+      <details class="nav-group" name="menu">
+        <summary>About</summary>
+        <div class="nav-panel">
+          <a href="about.html">About 413 Solution</a>
+          <a href="who-its-for.html">Who It's For</a>
+        </div>
+      </details>
+      <a class="nav-cta" href="contact.html">Scope a Pilot</a>
     </div>
   </div>
 </nav>
@@ -60,10 +70,7 @@
     <div class="hero-inner">
       <div class="eyebrow reveal on-dark">Data Domains</div>
       <h1 class="reveal" style="--d:80ms">What We Capture in the Field</h1>
-      <p class="lede reveal" style="--d:160ms">Standardized COPE data, exposure documentation, thermal imaging, and site condition verification. Captured on site by trained technicians using a controlled methodology across every location in your portfolio.</p>
-      <div class="meta-strip reveal" style="--d:250ms">
-  <span>Field-Verified</span><span>GPS-Stamped</span><span>Timestamped</span><span>Chain of Custody</span>
-</div>
+      <p class="lede reveal" style="--d:160ms">COPE data, exposure documentation, thermal imaging, and site conditions, captured on site by trained technicians.</p>
     </div>
   </div>
 </header>
@@ -84,7 +91,7 @@
     <div class="walk-hud">
       <div class="walk-hud-row">
         <div class="walk-readout" aria-hidden="true">
-          <div class="walk-step"><span data-walk-num>01 / 08</span><span data-walk-name>Exterior</span></div>
+          <div class="walk-step"><span data-walk-num>8 steps</span><span data-walk-name>Start</span></div>
         </div>
         <div class="walk-nav" role="group" aria-label="Walkthrough steps">
           <button type="button" class="walk-arrow" data-walk-prev aria-label="Previous step" disabled>
@@ -98,26 +105,22 @@
       <div class="walk-bar" data-walk-bar></div>
       <span class="walk-sr" aria-live="polite" data-walk-live></span>
     </div>
+    <div class="walk-end on-dark" data-walk-end>
+      <h2>See Every Field From a Survey</h2>
+      <p>Each tag you passed is a field in the dataset we deliver. The sample report is one restaurant's record.</p>
+      <a href="image/Sample_Survey-v6.pdf" target="_blank" rel="noreferrer" class="btn btn-primary">Open the Sample Report (PDF, 6 MB)</a>
+    </div>
     <button type="button" class="walk-skip" data-walk-skip>Skip walkthrough</button>
     <p class="walk-fallback" hidden>This walkthrough needs WebGL, which this browser has turned off.</p>
     <p class="walk-sr">An animated walkthrough of a single-storey restaurant building: from an aerial view, through the front door, behind the drywall to the masonry wall and its foundation connection, up through the ceiling to the roof structure and roof assembly, down into the kitchen, then to the electrical panel and a thermal view of its breakers. Labelled along the way: exterior walls, brick veneer over CMU; storefront glazing; glass entry doors; occupancy, restaurant; interior wall, drywall; floor surface, tile; wall construction, CMU, ISO 4; anchor-bolt foundation connection; automatic sprinklers; steel bar joists on bearing plates; metal deck; single-ply membrane; roof mounted units; hood suppression system; fire extinguisher; main electrical panel; a breaker running hot.</p>
   </div>
 </section>
 
-<section class="band-black on-dark" style="padding: 4rem 0;">
-  <div class="container">
-    <div class="section-head centered" style="margin-bottom: 0;">
-      <p class="mx-auto">Every tag in the walkthrough is a field in the dataset we deliver. The full list of what we capture is below.</p>
-    </div>
-  </div>
-</section>
-
 <section>
   <div class="container">
     <div class="section-head centered reveal">
-      <div class="eyebrow">Core Data Domains</div>
       <h2>The Same Fields, Every Location</h2>
-      <p class="mx-auto">Every survey captures a standardized set of field-verified attributes. The same fields, the same methodology, the same level of detail, whether your portfolio is 100 locations or 10,000.</p>
+      <p class="mx-auto">The same methodology and the same level of detail, whether your portfolio is 100 locations or 10,000.</p>
     </div>
     <div class="grid-3">
       <div class="card tick domain-card reveal" style="--d:0ms">
@@ -152,7 +155,6 @@
   <div class="container">
     <div class="grid-2" style="align-items: center; gap: 3.5rem;">
       <div class="reveal">
-        <div class="eyebrow">Thermal Layer</div>
         <h2>Electrical Panel Thermal Scan</h2>
         <p>Where thermal is in scope, technicians scan the main electrical panel and sub-panels with the dead front in place. The scan shows breakers running hotter than the rest of the panel, a condition a visual inspection cannot see.</p>
         <p>Readings are surface temperatures of breaker bodies and handles. Conductors and lugs behind the dead front are not visible to the camera, and every report says so. The single highest temperature difference at each location is recorded with its NETA MTS priority classification.</p>
@@ -168,28 +170,16 @@
   <div class="container">
     <div class="grid-2" style="gap: 3.5rem;">
       <div class="reveal">
-        <div class="eyebrow">Evidence</div>
         <h2>Photo Verification at Every Point of Capture</h2>
-        <p>Every data point is supported by high-resolution, timestamped photography with GPS coordinates embedded at point of capture. Photos are tied to the specific attribute, inspector, and visit, creating a complete visual chain of evidence for every location in the portfolio.</p>
+        <p>High-resolution photos support what was recorded, each with its capture time and GPS coordinates. Every photo is tied to the attribute, the inspector, and the visit.</p>
       </div>
       <div class="reveal" style="--d:120ms">
-        <div class="eyebrow">The Lane We Stay In</div>
         <h2>Raw Data Only. No Analytics. No Recommendations.</h2>
-        <p>413 Solution collects and delivers verified field data. We do not analyze it, score it, or layer interpretation on top of it. Your analysts, brokers, underwriters, and advisors do that. We make sure what they work with is accurate, standardized, and traceable.</p>
-      </div>
-    </div>
-    <div class="grid-2" style="margin-top: 2.4rem;">
-      <div class="card tick reveal" style="--d:0ms">
-        <h3 class="h4">What You Get</h3>
-        <p>Structured datasets with every captured attribute, per-site PDF reports with full photo documentation, and raw data exports compatible with RMIS platforms, broker submission workflows, and internal risk databases.</p>
-      </div>
-      <div class="card tick reveal" style="--d:100ms">
-        <h3 class="h4">What You Don't Get</h3>
-        <p>No risk scores. No engineering recommendations. No loss projections. No interpretive commentary. The data speaks for itself, and it's your team's job to decide what it means.</p>
+        <p>No risk scores, no loss projections, no interpretive commentary. Your analysts, brokers, underwriters, and advisors decide what the data means. We make sure what they work with is accurate and traceable.</p>
       </div>
     </div>
     <div class="text-center" style="margin-top: 2.4rem;">
-      <a href="deliverables.html" class="btn btn-outline">See a Sample Deliverable</a>
+      <a href="deliverables.html" class="btn btn-outline">See the Sample Report</a>
     </div>
   </div>
 </section>
@@ -198,9 +188,8 @@
   <div class="container">
     <div class="grid-2" style="gap: 3.5rem; align-items: start;">
       <div class="reveal">
-        <div class="eyebrow">Custom Attributes</div>
         <h2>Client-Defined Custom Attributes</h2>
-        <p>If your portfolio requires data points beyond the standard survey, we deploy custom attributes across your entire footprint without slowing execution or sacrificing consistency. Custom fields are captured with the same methodology, traceability, and photo verification as every standard attribute.</p>
+        <p>If your portfolio requires data points beyond the standard survey, we add them to the survey at every location. They are captured with the same traceability and photo verification as every other field.</p>
         <div style="margin-top: 1.6rem;"><a href="contact.html" class="btn btn-primary">Discuss Custom Attributes</a></div>
       </div>
       <div class="card reveal" style="--d:120ms; border-left: 4px solid var(--blue);">
@@ -219,7 +208,7 @@
 
 <section class="band-light close-cta">
   <div class="container reveal">
-    <h2>The same data, the same standard, the same traceability. At every location in your portfolio.</h2>
+    <h2>The same fields, captured the same way, at every location in your portfolio.</h2>
     <div class="actions">
       <a href="how-we-deliver.html" class="btn btn-primary">See How We Deliver</a>
       <a href="contact.html" class="btn btn-outline">Scope a Pilot</a>
@@ -245,7 +234,7 @@
         <a href="portfolio-lifecycle.html">Portfolio Lifecycle</a>
         <a href="what-we-collect.html">What We Collect</a>
         <a href="how-we-deliver.html">How We Deliver</a>
-        <a href="deliverables.html">Deliverables</a>
+        <a href="deliverables.html">Sample Report</a>
         <a href="who-its-for.html">Who It's For</a>
         <a href="results.html">Results</a>
         <a href="about.html">About</a>
