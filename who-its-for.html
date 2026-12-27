@@ -38,15 +38,25 @@
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="site-menu">
-      <a href="standard.html">The Standard</a>
-      <a href="portfolio-lifecycle.html">Lifecycle</a>
       <a href="what-we-collect.html">What We Collect</a>
-      <a href="how-we-deliver.html">How We Deliver</a>
-      <a href="deliverables.html">Deliverables</a>
-      <a href="who-its-for.html" class="active">Who It's For</a>
+      <details class="nav-group" name="menu">
+        <summary>How It Works</summary>
+        <div class="nav-panel">
+          <a href="standard.html">The Standard</a>
+          <a href="how-we-deliver.html">How We Deliver</a>
+          <a href="portfolio-lifecycle.html">Lifecycle</a>
+        </div>
+      </details>
+      <a href="deliverables.html">Sample Report</a>
       <a href="results.html">Results</a>
-      <a href="about.html">About</a>
-      <a class="nav-cta" href="contact.html">Contact</a>
+      <details class="nav-group" name="menu">
+        <summary class="active">About</summary>
+        <div class="nav-panel">
+          <a href="about.html">About 413 Solution</a>
+          <a class="active" href="who-its-for.html" aria-current="page">Who It's For</a>
+        </div>
+      </details>
+      <a class="nav-cta" href="contact.html">Scope a Pilot</a>
     </div>
   </div>
 </nav>
@@ -58,25 +68,21 @@
     <div class="hero-inner">
       <div class="eyebrow reveal on-dark">Audience</div>
       <h1 class="reveal" style="--d:80ms">Who We Work With</h1>
-      <p class="lede reveal" style="--d:160ms">413 Solution serves risk leaders, brokers, enterprise operators, and insurance carriers who need standardized, field-verified property data across large location portfolios.</p>
-      <div class="meta-strip reveal" style="--d:250ms">
-  <span>Field-Verified</span><span>GPS-Stamped</span><span>Timestamped</span><span>Chain of Custody</span>
-</div>
+      <p class="lede reveal" style="--d:160ms">Risk leaders, brokers, enterprise operators, and insurance carriers with large location portfolios.</p>
     </div>
   </div>
 </header>
 
-<section class="" id="portfolio-owners">
+<section id="portfolio-owners">
   <div class="container">
     <div class="section-head reveal">
-      <div class="eyebrow">Portfolio Owner</div>
       <h2>Risk and Portfolio Leaders</h2>
       <p>You oversee hundreds or thousands of locations and need to know that the data behind your decisions reflects what's actually on the ground, not what was last documented three years ago.</p>
     </div>
     <div class="grid-2">
-      <div class="card tick reveal" style="--d:0ms"><h3 class="h4">Property Renewal Preparation</h3><p>Standardized COPE data captured across your full portfolio ahead of the renewal cycle, giving your broker and carrier current, field-verified information instead of stale SOV entries.</p></div>
+      <div class="card tick reveal" style="--d:0ms"><h3 class="h4">Property Renewal Preparation</h3><p>COPE data captured across your full portfolio ahead of the renewal cycle, so your broker and carrier work from current information instead of stale SOV entries.</p></div>
       <div class="card tick reveal" style="--d:90ms"><h3 class="h4">Portfolio Condition Benchmarking</h3><p>Roof condition, building envelope integrity, fire protection status, and mechanical systems documented the same way at every location, so conditions can be compared across the portfolio.</p></div>
-      <div class="card tick reveal" style="--d:0ms"><h3 class="h4">SOV Enrichment</h3><p>Field-verified construction class, year built, square footage, protection systems, and NatCat exposure data to replace assumptions and estimates in your Statement of Values.</p></div>
+      <div class="card tick reveal" style="--d:0ms"><h3 class="h4">SOV Enrichment</h3><p>Construction class, year built, square footage, protection systems, and NatCat exposure to replace the estimates in your Statement of Values.</p></div>
       <div class="card tick reveal" style="--d:90ms"><h3 class="h4">Audit-Grade Documentation</h3><p>Every data point tied to an inspector, timestamp, GPS coordinate, and supporting photography. Traceable documentation for carrier review and internal audit.</p></div>
     </div>
   </div>
@@ -84,46 +90,43 @@
 <section class="band-light" id="brokers">
   <div class="container">
     <div class="section-head reveal">
-      <div class="eyebrow">Channel Partner</div>
       <h2>Brokers and Advisors</h2>
       <p>Your placement quality depends on what's in the submission. When field data is inconsistent or missing, the carrier is working from assumptions.</p>
     </div>
     <div class="grid-2">
-      <div class="card tick reveal" style="--d:0ms"><h3 class="h4">Cleaner Submissions</h3><p>Field-verified COPE data across your client's full portfolio, with a photo behind each field. The submission describes what was on site on the day of the survey.</p></div>
-      <div class="card tick reveal" style="--d:90ms"><h3 class="h4">Consistent Data Across Client Portfolios</h3><p>One standardized methodology across every client engagement. No variability between inspection vendors, no inconsistent data quality from one portfolio to the next.</p></div>
+      <div class="card tick reveal" style="--d:0ms"><h3 class="h4">Cleaner Submissions</h3><p>COPE data across your client's full portfolio, with a photo behind each field. The submission describes what was on site on the day of the survey.</p></div>
+      <div class="card tick reveal" style="--d:90ms"><h3 class="h4">Consistent Data Across Client Portfolios</h3><p>One methodology across every client engagement. No variability between inspection vendors.</p></div>
       <div class="card tick reveal" style="--d:0ms"><h3 class="h4">Renewal Window Execution</h3><p>Rapid deployment aligned to your client's renewal timeline. Field teams capture and deliver before the window closes, not after.</p></div>
-      <div class="card tick reveal" style="--d:90ms"><h3 class="h4">Stakeholder Alignment</h3><p>Traceable, standardized field data that the operator, broker, and carrier can all reference from the same source during placement.</p></div>
+      <div class="card tick reveal" style="--d:90ms"><h3 class="h4">Stakeholder Alignment</h3><p>Traceable field data that the operator, broker, and carrier can all reference from the same source during placement.</p></div>
     </div>
     <div class="card tick reveal" style="--d:180ms; margin-top:1.4rem;"><h3 class="h4">We Stay in the Field</h3><p>We collect data. We do not place coverage, produce engineering reports, or advise on risk. The client relationship is yours. We are the field capability behind it, and we are not on the account at renewal.</p></div>
   </div>
 </section>
-<section class="">
+<section id="operators">
   <div class="container">
     <div class="section-head reveal">
-      <div class="eyebrow">Operations</div>
       <h2>Enterprise Operators</h2>
       <p>You manage day-to-day operations across a large location footprint and need visibility into physical asset conditions without straining internal teams or standing up a field program from scratch.</p>
     </div>
     <div class="grid-2">
       <div class="card tick reveal" style="--d:0ms"><h3 class="h4">Asset Condition Tracking</h3><p>Roof, parking lot, building envelope, and mechanical system conditions documented across your entire portfolio, giving facilities and capital planning teams the data they need to prioritize spend.</p></div>
       <div class="card tick reveal" style="--d:90ms"><h3 class="h4">STF Exposure Documentation</h3><p>Walkway, curb, flooring, lighting, and handrail conditions captured at every location with photo verification, building the liability documentation your risk and legal teams require.</p></div>
-      <div class="card tick reveal" style="--d:0ms"><h3 class="h4">Custom Attribute Surveys</h3><p>EV charging infrastructure, brand compliance, equipment inventories, ADA indicators, signage condition. Whatever your portfolio requires, deployed as a standardized survey across every site.</p></div>
-      <div class="card tick reveal" style="--d:90ms"><h3 class="h4">Year-Over-Year Comparison</h3><p>Standardized data captured on a repeatable cycle allows you to track condition changes across locations over time, turning one-time snapshots into an ongoing portfolio intelligence program.</p></div>
+      <div class="card tick reveal" style="--d:0ms"><h3 class="h4">Custom Attribute Surveys</h3><p>EV charging infrastructure, brand compliance, equipment inventories, ADA indicators, signage condition. Whatever your portfolio requires, added to the survey at every site.</p></div>
+      <div class="card tick reveal" style="--d:90ms"><h3 class="h4">Year-Over-Year Comparison</h3><p>The same fields captured on a repeat cycle, so you can track how conditions change across locations over time.</p></div>
     </div>
   </div>
 </section>
-<section class="band-light">
+<section class="band-light" id="carriers">
   <div class="container">
     <div class="section-head reveal">
-      <div class="eyebrow">Underwriting</div>
       <h2>Insurance Carriers</h2>
       <p>You need accurate property data to underwrite confidently. When submissions arrive with inconsistent or unverified COPE information, you are pricing on assumptions.</p>
     </div>
     <div class="grid-2">
       <div class="card tick reveal" style="--d:0ms"><h3 class="h4">Field-Verified COPE Data</h3><p>Construction class, occupancy, protection systems, and exposure indicators captured on site and delivered in structured formats. Not desk-reviewed, not estimated, not assumed.</p></div>
-      <div class="card tick reveal" style="--d:90ms"><h3 class="h4">Consistent Quality Across Submissions</h3><p>One controlled methodology applied regardless of which broker or operator submits the data. The same standard, the same fields, the same traceability, across every portfolio that uses 413 Solution.</p></div>
+      <div class="card tick reveal" style="--d:90ms"><h3 class="h4">Consistent Quality Across Submissions</h3><p>The same fields and the same traceability, regardless of which broker or operator submits the data.</p></div>
       <div class="card tick reveal" style="--d:0ms"><h3 class="h4">Reduced Reliance on Desk Audits</h3><p>On-site verification with timestamped photography, thermal imaging, and GPS documentation replaces satellite imagery reviews and phone-call verification for property condition assessment.</p></div>
-      <div class="card tick reveal" style="--d:90ms"><h3 class="h4">NatCat Exposure Verification</h3><p>Flood, wind, hail, seismic, and wildfire exposure indicators documented at the site level with secondary modifier data, giving underwriting teams field-verified inputs for catastrophe modeling.</p></div>
+      <div class="card tick reveal" style="--d:90ms"><h3 class="h4">NatCat Exposure Verification</h3><p>Flood, wind, hail, seismic, and wildfire exposure indicators documented at the site level with secondary modifier data, as inputs for your catastrophe modeling.</p></div>
     </div>
   </div>
 </section>
@@ -157,7 +160,7 @@
         <a href="portfolio-lifecycle.html">Portfolio Lifecycle</a>
         <a href="what-we-collect.html">What We Collect</a>
         <a href="how-we-deliver.html">How We Deliver</a>
-        <a href="deliverables.html">Deliverables</a>
+        <a href="deliverables.html">Sample Report</a>
         <a href="who-its-for.html">Who It's For</a>
         <a href="results.html">Results</a>
         <a href="about.html">About</a>

@@ -210,6 +210,14 @@
 .walk-skip:active { transform: scale(0.97); }
 @media (hover: hover) and (pointer: fine) { .walk-skip:hover { background: rgba(255, 255, 255, 0.14); } }
 .walk-skip:focus-visible { outline: 2px solid var(--focus-on-dark, #7FB2E0); outline-offset: 2px; }
+/* Closing screen: fades in once the scene has gone black. Shown by walkthrough.js. */
+.walk-end {
+  position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none;
+  display: grid; align-content: center; justify-items: center; gap: 1.1rem;
+  padding: 0 clamp(1.25rem, 4vw, 3rem); text-align: center;
+}
+.walk-end h2, .walk-end p { margin: 0; max-width: 34rem; }
+.walk-end .btn { margin-top: 0.6rem; pointer-events: auto; }
 /* No script or no WebGL: one screen with the still, not ten screens of empty scroll. */
 html:not(.js) .walk, .walk-nogl { height: calc(100svh - var(--nav-h, 76px)); }
 html:not(.js) .walk-hud, html:not(.js) .walk-skip, .walk-nogl .walk-skip { display: none; }

@@ -38,15 +38,25 @@
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="site-menu">
-      <a href="standard.html">The Standard</a>
-      <a href="portfolio-lifecycle.html">Lifecycle</a>
       <a href="what-we-collect.html">What We Collect</a>
-      <a href="how-we-deliver.html">How We Deliver</a>
-      <a href="deliverables.html" class="active">Deliverables</a>
-      <a href="who-its-for.html">Who It's For</a>
+      <details class="nav-group" name="menu">
+        <summary>How It Works</summary>
+        <div class="nav-panel">
+          <a href="standard.html">The Standard</a>
+          <a href="how-we-deliver.html">How We Deliver</a>
+          <a href="portfolio-lifecycle.html">Lifecycle</a>
+        </div>
+      </details>
+      <a class="active" href="deliverables.html" aria-current="page">Sample Report</a>
       <a href="results.html">Results</a>
-      <a href="about.html">About</a>
-      <a class="nav-cta" href="contact.html">Contact</a>
+      <details class="nav-group" name="menu">
+        <summary>About</summary>
+        <div class="nav-panel">
+          <a href="about.html">About 413 Solution</a>
+          <a href="who-its-for.html">Who It's For</a>
+        </div>
+      </details>
+      <a class="nav-cta" href="contact.html">Scope a Pilot</a>
     </div>
   </div>
 </nav>
@@ -56,15 +66,12 @@
   <div class="reg-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="container">
     <div class="hero-inner">
-      <div class="eyebrow reveal on-dark">Deliverables</div>
+      <div class="eyebrow reveal on-dark">Sample Report</div>
       <h1 class="reveal" style="--d:80ms">What Your Data Looks Like</h1>
-      <p class="lede reveal" style="--d:160ms">Every location in your portfolio receives a comprehensive per-site property risk survey. Here's what the deliverable actually contains.</p>
+      <p class="lede reveal" style="--d:160ms">Every location in your portfolio gets its own property risk survey. This is what one contains.</p>
       <div class="hero-actions reveal" style="--d:220ms">
         <a href="image/Sample_Survey-v6.pdf" target="_blank" rel="noreferrer" class="btn btn-primary">Download Sample Report (PDF, 6 MB)</a>
       </div>
-      <div class="meta-strip reveal" style="--d:250ms">
-  <span>Field-Verified</span><span>GPS-Stamped</span><span>Timestamped</span><span>Chain of Custody</span>
-</div>
     </div>
   </div>
 </header>
@@ -73,7 +80,6 @@
   <div class="container">
     <div class="grid-2" style="gap: 4rem; align-items: center;">
       <div class="reveal">
-        <div class="eyebrow">Per-Site Survey</div>
         <h2>Per-Site Property Risk Survey</h2>
         <p>Each location produces a structured report covering COPE data, natural catastrophe exposure, AIR primary and secondary modifiers, fire protection, security assessment, slip-trip-fall observations, workers' compensation hazard documentation, thermal imaging results, and equipment inventories.</p>
         <div class="grid-2" style="gap: 1.4rem; margin-top: 2rem;">
@@ -97,9 +103,8 @@
 <section class="band-light">
   <div class="container">
     <div class="section-head centered reveal">
-      <div class="eyebrow">Report Contents</div>
       <h2>What's Inside Every Report</h2>
-      <p class="mx-auto">Each per-site survey covers the full spectrum of property risk data points. Every field is standardized across the portfolio and supported by photo documentation.</p>
+      <p class="mx-auto">The same fields at every location, with photo documentation.</p>
     </div>
     <div class="grid-3">
       <div class="card tick domain-card reveal" style="--d:0ms">
@@ -133,17 +138,16 @@
 <section class="band-light">
   <div class="container">
     <div class="section-head centered reveal">
-      <div class="eyebrow">Data Schema</div>
       <h2>Representative Field Dictionary</h2>
-      <p class="mx-auto">A sample of the standardized fields captured at every location, drawn directly from the per-site survey. Every field has a defined format, controlled values where applicable, and a required evidence type. The full dictionary is configured to your program scope before field teams deploy.</p>
+      <p class="mx-auto">A sample of the fields in the survey. Each has a defined format and a required evidence type. The full dictionary is configured to your program before field teams deploy.</p>
     </div>
-    <div class="schema-wrap reveal" tabindex="0" role="region" aria-label="Field dictionary table">
-      <table class="schema">
+    <div class="schema-wrap reveal">
+      <table class="schema" aria-label="Field dictionary">
         <thead><tr><th>Domain</th><th>Field</th><th>Definition</th><th>Format / Values</th><th>Example</th><th>Evidence</th></tr></thead>
         <tbody>
           <tr>
             <td><span class="dom-badge">Identity</span></td>
-            <td class="f-name">location_number</td>
+            <td class="f-name">location_<wbr>number</td>
             <td class="f-def">Client or 413-assigned location identifier.</td>
             <td class="f-fmt">Text</td>
             <td class="f-ex">1234</td>
@@ -151,7 +155,7 @@
           </tr>
           <tr>
             <td><span class="dom-badge">Identity</span></td>
-            <td class="f-name">survey_completed_date</td>
+            <td class="f-name">survey_<wbr>completed_<wbr>date</td>
             <td class="f-def">Date the location was physically surveyed.</td>
             <td class="f-fmt">Date</td>
             <td class="f-ex">January 1, 2026</td>
@@ -167,7 +171,7 @@
           </tr>
           <tr>
             <td><span class="dom-badge">Construction</span></td>
-            <td class="f-name">total_sq_ft</td>
+            <td class="f-name">total_<wbr>sq_<wbr>ft</td>
             <td class="f-def">Building footprint measured via aerial measure map.</td>
             <td class="f-fmt">Numeric</td>
             <td class="f-ex">4,050</td>
@@ -175,7 +179,7 @@
           </tr>
           <tr>
             <td><span class="dom-badge">Construction</span></td>
-            <td class="f-name">iso_wall_construction</td>
+            <td class="f-name">iso_<wbr>wall_<wbr>construction</td>
             <td class="f-def">ISO wall construction classification observed on site.</td>
             <td class="f-fmt">ISO class list</td>
             <td class="f-ex">Masonry Non-Combustible (Class 4)</td>
@@ -183,7 +187,7 @@
           </tr>
           <tr>
             <td><span class="dom-badge">Construction</span></td>
-            <td class="f-name">roof_deck_type</td>
+            <td class="f-name">roof_<wbr>deck_<wbr>type</td>
             <td class="f-def">Roof deck assembly observed on site.</td>
             <td class="f-fmt">Controlled list</td>
             <td class="f-ex">Metal Deck with Insulation Board</td>
@@ -199,7 +203,7 @@
           </tr>
           <tr>
             <td><span class="dom-badge">Protection</span></td>
-            <td class="f-name">automatic_sprinklers</td>
+            <td class="f-name">automatic_<wbr>sprinklers</td>
             <td class="f-def">Whether automatic sprinklers are provided.</td>
             <td class="f-fmt">Yes / No</td>
             <td class="f-ex">Yes</td>
@@ -207,7 +211,7 @@
           </tr>
           <tr>
             <td><span class="dom-badge">Protection</span></td>
-            <td class="f-name">hood_suppression_system</td>
+            <td class="f-name">hood_<wbr>suppression_<wbr>system</td>
             <td class="f-def">Whether a kitchen hood suppression system is present and clean.</td>
             <td class="f-fmt">Yes / No</td>
             <td class="f-ex">Yes</td>
@@ -215,7 +219,7 @@
           </tr>
           <tr>
             <td><span class="dom-badge">NatCat</span></td>
-            <td class="f-name">fema_eal_score</td>
+            <td class="f-name">fema_<wbr>eal_<wbr>score</td>
             <td class="f-def">FEMA Risk Index Expected Annual Loss score, national percentile.</td>
             <td class="f-fmt">Percentage</td>
             <td class="f-ex">84.62%</td>
@@ -223,7 +227,7 @@
           </tr>
           <tr>
             <td><span class="dom-badge">NatCat</span></td>
-            <td class="f-name">flood_zone</td>
+            <td class="f-name">flood_<wbr>zone</td>
             <td class="f-def">FEMA flood zone designation with DFIRM ID.</td>
             <td class="f-fmt">FEMA zone</td>
             <td class="f-ex">Zone X, Minimal Hazard</td>
@@ -231,7 +235,7 @@
           </tr>
           <tr>
             <td><span class="dom-badge">NatCat</span></td>
-            <td class="f-name">fm_hail_zone</td>
+            <td class="f-name">fm_<wbr>hail_<wbr>zone</td>
             <td class="f-def">FM hail zone and expected hail size.</td>
             <td class="f-fmt">FM zone</td>
             <td class="f-ex">Very Severe, ≥ 2 in.</td>
@@ -239,7 +243,7 @@
           </tr>
           <tr>
             <td><span class="dom-badge">NatCat</span></td>
-            <td class="f-name">distance_to_coast</td>
+            <td class="f-name">distance_<wbr>to_<wbr>coast</td>
             <td class="f-def">Measured distance to coast with wind tier.</td>
             <td class="f-fmt">Miles + tier</td>
             <td class="f-ex">328.2 mi, Tier 4</td>
@@ -247,7 +251,7 @@
           </tr>
           <tr>
             <td><span class="dom-badge">AIR</span></td>
-            <td class="f-name">air_construction_code</td>
+            <td class="f-name">air_<wbr>construction_<wbr>code</td>
             <td class="f-def">AIR construction code verified by field observation.</td>
             <td class="f-fmt">AIR code</td>
             <td class="f-ex">114 - Unreinforced Masonry - Bearing Wall</td>
@@ -255,7 +259,7 @@
           </tr>
           <tr>
             <td><span class="dom-badge">AIR</span></td>
-            <td class="f-name">roof_geometry</td>
+            <td class="f-name">roof_<wbr>geometry</td>
             <td class="f-def">Roof geometry classification for hurricane modifiers.</td>
             <td class="f-fmt">AIR value</td>
             <td class="f-ex">Flat</td>
@@ -263,7 +267,7 @@
           </tr>
           <tr>
             <td><span class="dom-badge">STF</span></td>
-            <td class="f-name">entrance_mats_condition</td>
+            <td class="f-name">entrance_<wbr>mats_<wbr>condition</td>
             <td class="f-def">Whether entrance mats are present and in good condition.</td>
             <td class="f-fmt">Yes / No</td>
             <td class="f-ex">No</td>
@@ -271,7 +275,7 @@
           </tr>
           <tr>
             <td><span class="dom-badge">STF</span></td>
-            <td class="f-name">max_cross_slope_pct</td>
+            <td class="f-name">max_<wbr>cross_<wbr>slope_<wbr>pct</td>
             <td class="f-def">Measured maximum cross slope on pedestrian paths.</td>
             <td class="f-fmt">Percent, measured</td>
             <td class="f-ex">1.6</td>
@@ -279,7 +283,7 @@
           </tr>
           <tr>
             <td><span class="dom-badge">Thermal</span></td>
-            <td class="f-name">highest_panel_delta_t</td>
+            <td class="f-name">highest_<wbr>panel_<wbr>delta_<wbr>t</td>
             <td class="f-def">Highest temperature difference on any panel versus reference.</td>
             <td class="f-fmt">°F, measured</td>
             <td class="f-ex">73</td>
@@ -287,7 +291,7 @@
           </tr>
           <tr>
             <td><span class="dom-badge">Thermal</span></td>
-            <td class="f-name">neta_priority_classification</td>
+            <td class="f-name">neta_<wbr>priority_<wbr>classification</td>
             <td class="f-def">NETA priority classification of the highest thermal finding.</td>
             <td class="f-fmt">Priority 1–4</td>
             <td class="f-ex">Priority 1 (>72°F)</td>
@@ -295,7 +299,7 @@
           </tr>
           <tr>
             <td><span class="dom-badge">Equipment</span></td>
-            <td class="f-name">fryer_serial_no</td>
+            <td class="f-name">fryer_<wbr>serial_<wbr>no</td>
             <td class="f-def">Serial number captured per fryer, grill, and major equipment item.</td>
             <td class="f-fmt">Text</td>
             <td class="f-ex">Recorded per unit</td>
@@ -304,16 +308,14 @@
         </tbody>
       </table>
     </div>
-    <p class="schema-note reveal text-center">Representative sample of 200+ captured fields. Export column names match your import requirements. Custom attributes deploy portfolio-wide without slowing execution.</p>
+    <p class="schema-note reveal text-center">Representative sample of 200+ captured fields. Export column names match your import requirements. Custom fields can be added.</p>
   </div>
 </section>
 
 <section>
   <div class="container">
     <div class="section-head centered reveal">
-      <div class="eyebrow">Formats</div>
       <h2>How You Receive the Data</h2>
-      <p class="mx-auto">Every engagement delivers data in multiple formats to fit your existing workflows.</p>
     </div>
     <div class="grid-3">
       <div class="card tick reveal" style="--d:0ms"><h3 class="h4">Per-Site PDF Reports</h3><p>The report shown above. One per location, with all captured data, photo documentation, survey date, and surveyor. Ready for carrier submissions, internal audit files, or stakeholder review.</p></div>
@@ -328,7 +330,7 @@
     <h2>This is what verified field intelligence looks like, at every location in your portfolio.</h2>
     <div class="actions">
       <a href="results.html" class="btn btn-primary">See Our Results</a>
-      <a href="contact.html" class="btn btn-outline">Scope a Data Deliverable</a>
+      <a href="contact.html" class="btn btn-outline">Scope a Pilot</a>
     </div>
   </div>
 </section>
@@ -351,7 +353,7 @@
         <a href="portfolio-lifecycle.html">Portfolio Lifecycle</a>
         <a href="what-we-collect.html">What We Collect</a>
         <a href="how-we-deliver.html">How We Deliver</a>
-        <a href="deliverables.html">Deliverables</a>
+        <a href="deliverables.html">Sample Report</a>
         <a href="who-its-for.html">Who It's For</a>
         <a href="results.html">Results</a>
         <a href="about.html">About</a>

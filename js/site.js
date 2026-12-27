@@ -32,6 +32,18 @@
     });
   }
 
+  /* ---------- Menu groups: close on Escape, on a click elsewhere, or when focus leaves ---------- */
+  each(document.querySelectorAll(".nav-group"), function (g) {
+    document.addEventListener("click", function (e) { if (!g.contains(e.target)) g.open = false; });
+    g.addEventListener("focusout", function (e) { if (e.relatedTarget && !g.contains(e.relatedTarget)) g.open = false; });
+    g.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !g.open) return;
+      e.stopPropagation();      /* on a phone the first Escape closes the group, the next one the menu */
+      g.open = false;
+      g.querySelector("summary").focus();
+    });
+  });
+
   /* ---------- Nav condense + scroll progress ---------- */
   var nav = document.querySelector("nav.site-nav");
   var progress = document.querySelector(".scroll-progress");
