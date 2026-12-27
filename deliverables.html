@@ -10,12 +10,12 @@
   <meta property="og:description" content="Every location receives a comprehensive per-site property risk survey: 25+ pages, 200+ data points, 50+ photo verification points, 100% field-verified.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://413solution.com/deliverables.html">
-  <meta property="og:image" content="https://413solution.com/og-image.png">
+  <meta property="og:image" content="https://413solution.com/og-image-v2.png">
   <meta property="og:image:width" content="2848">
   <meta property="og:image:height" content="1504">
   <meta property="og:site_name" content="413 Solution">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://413solution.com/og-image.png">
+  <meta name="twitter:image" content="https://413solution.com/og-image-v2.png">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -27,6 +27,7 @@
   <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__site413)document.documentElement.classList.remove("js")},3000);</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="scroll-progress" aria-hidden="true"></div>
 <nav class="site-nav">
   <div class="container">
@@ -50,6 +51,7 @@
   </div>
 </nav>
 
+<main id="main" tabindex="-1">
 <header class="hero">
   <div class="reg-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="container">
@@ -57,6 +59,9 @@
       <div class="eyebrow reveal on-dark">Deliverables</div>
       <h1 class="reveal" style="--d:80ms">What Your Data Looks Like</h1>
       <p class="lede reveal" style="--d:160ms">Every location in your portfolio receives a comprehensive per-site property risk survey. Here's what the deliverable actually contains.</p>
+      <div class="hero-actions reveal" style="--d:220ms">
+        <a href="image/Sample_Survey-v6.pdf" target="_blank" rel="noreferrer" class="btn btn-primary">Download Sample Report (PDF, 6 MB)</a>
+      </div>
       <div class="meta-strip reveal" style="--d:250ms">
   <span>Field-Verified</span><span>GPS-Stamped</span><span>Timestamped</span><span>Chain of Custody</span>
 </div>
@@ -71,17 +76,19 @@
         <div class="eyebrow">Per-Site Survey</div>
         <h2>Per-Site Property Risk Survey</h2>
         <p>Each location produces a structured report covering COPE data, natural catastrophe exposure, AIR primary and secondary modifiers, fire protection, security assessment, slip-trip-fall observations, workers' compensation hazard documentation, thermal imaging results, and equipment inventories.</p>
-        <div class="grid-2" style="gap: 1.4rem; margin: 2rem 0;">
+        <div class="grid-2" style="gap: 1.4rem; margin-top: 2rem;">
           <div><div class="stat-num" data-count="25" data-suffix="+">25+</div><div class="stat-label">Pages Per Location</div></div>
           <div><div class="stat-num" data-count="200" data-suffix="+">200+</div><div class="stat-label">Data Points Captured</div></div>
           <div><div class="stat-num" data-count="50" data-suffix="+">50+</div><div class="stat-label">Photo Verification Points</div></div>
           <div><div class="stat-num" data-count="100" data-suffix="%">100%</div><div class="stat-label">Field-Verified</div></div>
         </div>
-        <a href="image/Sample_Survey-v4.pdf" target="_blank" rel="noreferrer" class="btn btn-primary">Download Sample Report (PDF)</a>
       </div>
       <div class="reveal" style="--d:120ms">
-        <img src="image/sample-cover-v2.webp" alt="Sample property risk survey report cover page" width="1268" height="1641" loading="lazy" decoding="async" style="width: 100%; max-width: 460px; height: auto; display: block; margin: 0 auto; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);">
-        <div class="text-center" style="margin-top: 0.8rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--charcoal);">Sample &middot; Redacted</div>
+        <a class="sample-cover" href="image/Sample_Survey-v6.pdf" target="_blank" rel="noreferrer">
+          <img src="image/sample-cover-v2.webp" alt="Cover of the sample property risk survey report" width="1268" height="1641" loading="lazy" decoding="async">
+          <span>Sample &middot; Redacted</span>
+          <span class="sample-open">Open the PDF</span>
+        </a>
       </div>
     </div>
   </div>
@@ -130,7 +137,7 @@
       <h2>Representative Field Dictionary</h2>
       <p class="mx-auto">A sample of the standardized fields captured at every location, drawn directly from the per-site survey. Every field has a defined format, controlled values where applicable, and a required evidence type. The full dictionary is configured to your program scope before field teams deploy.</p>
     </div>
-    <div class="schema-wrap reveal">
+    <div class="schema-wrap reveal" tabindex="0" role="region" aria-label="Field dictionary table">
       <table class="schema">
         <thead><tr><th>Domain</th><th>Field</th><th>Definition</th><th>Format / Values</th><th>Example</th><th>Evidence</th></tr></thead>
         <tbody>
@@ -309,9 +316,9 @@
       <p class="mx-auto">Every engagement delivers data in multiple formats to fit your existing workflows.</p>
     </div>
     <div class="grid-3">
-      <div class="card tick reveal" style="--d:0ms"><h4>Per-Site PDF Reports</h4><p>The report shown above. One per location, with all captured data, photo documentation, and traceability metadata. Ready for carrier submissions, internal audit files, or stakeholder review.</p></div>
-      <div class="card tick reveal" style="--d:100ms"><h4>Structured Data Export</h4><p>Full portfolio dataset in CSV or Excel format with every captured attribute across all locations. Import directly into RMIS platforms, internal databases, or broker submission workflows.</p></div>
-      <div class="card tick reveal" style="--d:200ms"><h4>Photo Documentation</h4><p>High-resolution, GPS-stamped, timestamped photography for every captured attribute, organized by location and linked to the corresponding data fields in the structured export.</p></div>
+      <div class="card tick reveal" style="--d:0ms"><h3 class="h4">Per-Site PDF Reports</h3><p>The report shown above. One per location, with all captured data, photo documentation, survey date, and surveyor. Ready for carrier submissions, internal audit files, or stakeholder review.</p></div>
+      <div class="card tick reveal" style="--d:100ms"><h3 class="h4">Structured Data Export</h3><p>Full portfolio dataset in CSV or Excel format with every captured attribute across all locations. Import directly into RMIS platforms, internal databases, or broker submission workflows.</p></div>
+      <div class="card tick reveal" style="--d:200ms"><h3 class="h4">Photo Documentation</h3><p>High-resolution, GPS-stamped, timestamped photography for every captured attribute, organized by location and linked to the corresponding data fields in the structured export. Capture time and coordinates come with each photo.</p></div>
     </div>
   </div>
 </section>
@@ -325,11 +332,13 @@
     </div>
   </div>
 </section>
+</main>
+
 <footer>
   <div class="container">
     <div class="footer-wrap">
       <div class="footer-brand">
-        <img src="image/Logo_White.png" alt="413 Solution" width="613" height="100" loading="lazy" decoding="async">
+        <img src="image/Logo_White-v2.png" alt="413 Solution" width="613" height="100" loading="lazy" decoding="async">
         <p>Standardized, decision-grade field intelligence at national scale.</p>
         <div class="badge">
           <img src="image/sdvosb-badge.png" alt="SBA-certified Service-Disabled Veteran-Owned Small Business badge" width="240" height="300" loading="lazy" decoding="async">
@@ -337,7 +346,7 @@
         </div>
       </div>
       <div class="footer-nav">
-        <h4>Explore</h4>
+        <h2>Explore</h2>
         <a href="standard.html">The Standard</a>
         <a href="portfolio-lifecycle.html">Portfolio Lifecycle</a>
         <a href="what-we-collect.html">What We Collect</a>
@@ -348,7 +357,7 @@
         <a href="about.html">About</a>
       </div>
       <div class="footer-contact">
-        <h4>Contact</h4>
+        <h2>Contact</h2>
         <a href="tel:6156863707">615-686-3707</a>
         <a href="mailto:info@413solution.com">info@413solution.com</a>
         <a href="https://www.linkedin.com/company/413solution" target="_blank" rel="noreferrer">LinkedIn</a>
@@ -356,7 +365,7 @@
       </div>
     </div>
     <div class="footer-legal">
-      <span>&copy; 2026 413 Solution LLC &middot; Murfreesboro, TN</span>
+      <span>&copy; 413 Solution LLC &middot; Murfreesboro, TN</span>
       <span>Raw field data only. No black-box scoring. No generic recommendations.</span>
     </div>
   </div>

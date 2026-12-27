@@ -10,12 +10,12 @@
   <meta property="og:description" content="Tell us about your portfolio and what you need. We'll scope a pilot or full engagement to your timeline. 615-686-3707.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://413solution.com/contact.html">
-  <meta property="og:image" content="https://413solution.com/og-image.png">
+  <meta property="og:image" content="https://413solution.com/og-image-v2.png">
   <meta property="og:image:width" content="2848">
   <meta property="og:image:height" content="1504">
   <meta property="og:site_name" content="413 Solution">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://413solution.com/og-image.png">
+  <meta name="twitter:image" content="https://413solution.com/og-image-v2.png">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -27,6 +27,7 @@
   <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__site413)document.documentElement.classList.remove("js")},3000);</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="scroll-progress" aria-hidden="true"></div>
 <nav class="site-nav">
   <div class="container">
@@ -50,7 +51,8 @@
   </div>
 </nav>
 
-<header class="hero">
+<main id="main" tabindex="-1">
+<header class="hero hero-short">
   <div class="reg-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="container">
     <div class="hero-inner">
@@ -63,34 +65,22 @@
 
 <section>
   <div class="container">
-    <div class="grid-2" style="gap: 4rem; align-items: start;">
+    <div class="grid-2 contact-grid">
       <div class="reveal">
-        <div class="eyebrow">Get in Touch</div>
-        <h2>We Work at Portfolio Scale</h2>
-        <p>We work with risk leaders, brokers, enterprise operators, and carriers managing large location portfolios across North America.</p>
-        <div class="card tick" style="margin: 1.8rem 0;">
-          <ul class="check-list plain" style="font-size: 1rem;">
-            <li><strong>Phone:</strong>&nbsp;<a href="tel:6156863707" style="color: var(--blue); text-decoration: none; font-weight: 700;">615-686-3707</a></li>
-            <li><strong>Email:</strong>&nbsp;<a href="mailto:info@413solution.com" style="color: var(--blue); text-decoration: none; font-weight: 700;">info@413solution.com</a></li>
-            <li><strong>LinkedIn:</strong>&nbsp;<a href="https://www.linkedin.com/company/413solution" target="_blank" rel="noreferrer" style="color: var(--blue); text-decoration: none; font-weight: 700;">413 Solution</a></li>
-          </ul>
-        </div>
-        <p style="font-size: 0.98rem;">Typical pilot engagements cover 100 to 500 locations and complete in 1 to 3 months. We scope to your portfolio size, data requirements, and decision timeline.</p>
-        <p style="margin-top: 0.9rem;">Best fit: portfolios with 100+ locations, renewal deadlines, underwriting requirements, or internal data standardization needs.</p>
-      </div>
-      <div class="reveal" style="--d:120ms">
-        <div class="card" style="padding: 2.4rem;">
+        <div class="card form-card">
+          <h2 class="h3">Your Portfolio</h2>
+          <p class="form-note">Fields marked * are required.</p>
           <form id="contact-form">
             <div class="form-group">
-              <label for="name">Full Name</label>
+              <label for="name">Full Name *</label>
               <input type="text" id="name" name="name" required autocomplete="name">
             </div>
             <div class="form-group">
-              <label for="company">Company / Portfolio Name</label>
+              <label for="company">Company / Portfolio Name *</label>
               <input type="text" id="company" name="company" required autocomplete="organization">
             </div>
             <div class="form-group">
-              <label for="email">Work Email</label>
+              <label for="email">Work Email *</label>
               <input type="email" id="email" name="email" required autocomplete="email">
             </div>
             <div class="form-group">
@@ -112,25 +102,41 @@
             </div>
             <div class="form-group">
               <label for="timeline">Decision Timeline / Renewal Date</label>
-              <input type="text" id="timeline" name="timeline" placeholder="e.g., renewal submission due October 2026">
+              <input type="text" id="timeline" name="timeline" placeholder="e.g., renewal in 6 months">
             </div>
             <div class="form-group">
               <label for="message">What are you looking for?</label>
-              <textarea id="message" name="message" required placeholder="e.g., COPE data for an upcoming property renewal across 300 locations, custom attribute pilot for 100 sites, portfolio baseline for acquisition due diligence"></textarea>
+              <textarea id="message" name="message" placeholder="e.g., COPE data for an upcoming property renewal across 300 locations, custom attribute pilot for 100 sites, portfolio baseline for acquisition due diligence"></textarea>
             </div>
             <button type="submit" id="submit-btn" class="btn-submit">Send Request</button>
           </form>
           <div id="form-status" class="form-status" aria-live="polite"></div>
         </div>
       </div>
+      <div class="reveal" style="--d:120ms">
+        <div class="eyebrow">Get in Touch</div>
+        <h2>We Work at Portfolio Scale</h2>
+        <p>We work with risk leaders, brokers, enterprise operators, and carriers managing large location portfolios across all 50 states.</p>
+        <div class="card tick" style="margin: 1.8rem 0;">
+          <ul class="check-list plain" style="font-size: 1rem;">
+            <li><strong>Phone:</strong>&nbsp;<a href="tel:6156863707" style="color: var(--blue-dark); text-decoration: none; font-weight: 700;">615-686-3707</a></li>
+            <li><strong>Email:</strong>&nbsp;<a href="mailto:info@413solution.com" style="color: var(--blue-dark); text-decoration: none; font-weight: 700;">info@413solution.com</a></li>
+            <li><strong>LinkedIn:</strong>&nbsp;<a href="https://www.linkedin.com/company/413solution" target="_blank" rel="noreferrer" style="color: var(--blue-dark); text-decoration: none; font-weight: 700;">413 Solution</a></li>
+          </ul>
+        </div>
+        <p style="font-size: 0.98rem;">Typical pilot engagements cover 100 to 500 locations and complete in 1 to 3 months. We scope to your portfolio size, data requirements, and decision timeline.</p>
+        <p style="margin-top: 0.9rem;">Best fit: portfolios with 100+ locations, renewal deadlines, underwriting requirements, or internal data standardization needs.</p>
+      </div>
     </div>
   </div>
 </section>
+</main>
+
 <footer>
   <div class="container">
     <div class="footer-wrap">
       <div class="footer-brand">
-        <img src="image/Logo_White.png" alt="413 Solution" width="613" height="100" loading="lazy" decoding="async">
+        <img src="image/Logo_White-v2.png" alt="413 Solution" width="613" height="100" loading="lazy" decoding="async">
         <p>Standardized, decision-grade field intelligence at national scale.</p>
         <div class="badge">
           <img src="image/sdvosb-badge.png" alt="SBA-certified Service-Disabled Veteran-Owned Small Business badge" width="240" height="300" loading="lazy" decoding="async">
@@ -138,7 +144,7 @@
         </div>
       </div>
       <div class="footer-nav">
-        <h4>Explore</h4>
+        <h2>Explore</h2>
         <a href="standard.html">The Standard</a>
         <a href="portfolio-lifecycle.html">Portfolio Lifecycle</a>
         <a href="what-we-collect.html">What We Collect</a>
@@ -149,7 +155,7 @@
         <a href="about.html">About</a>
       </div>
       <div class="footer-contact">
-        <h4>Contact</h4>
+        <h2>Contact</h2>
         <a href="tel:6156863707">615-686-3707</a>
         <a href="mailto:info@413solution.com">info@413solution.com</a>
         <a href="https://www.linkedin.com/company/413solution" target="_blank" rel="noreferrer">LinkedIn</a>
@@ -157,7 +163,7 @@
       </div>
     </div>
     <div class="footer-legal">
-      <span>&copy; 2026 413 Solution LLC &middot; Murfreesboro, TN</span>
+      <span>&copy; 413 Solution LLC &middot; Murfreesboro, TN</span>
       <span>Raw field data only. No black-box scoring. No generic recommendations.</span>
     </div>
   </div>
@@ -188,7 +194,7 @@ document.addEventListener('DOMContentLoaded', function () {
       form.style.display = 'none';
       statusEl.innerHTML = '<div class="form-success">' +
         '<div class="mark">&#10003;</div>' +
-        '<h3>Message Received</h3>' +
+        '<h2 class="h3">Message Received</h2>' +
         '<p style="margin-bottom:0;">We\'ll be in touch within one business day.<br>You can also reach us directly at <a href="tel:6156863707">615-686-3707</a>.</p>' +
         '</div>';
     } catch (err) {

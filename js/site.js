@@ -126,5 +126,18 @@
     timeline.style.setProperty("--progress", p.toFixed(3));
   }
 
+  /* ---------- Visit counts (Vercel Web Analytics, no cookies) ---------- */
+  /* The free plan has no custom events, so opening the sample report is counted as a
+     page view of /sample-report-download. Until analytics is on, the script is a 404. */
+  var counter = document.createElement("script");
+  counter.defer = true;
+  counter.src = "/_vercel/insights/script.js";
+  document.head.appendChild(counter);
+  each(document.querySelectorAll('a[href$=".pdf"]'), function (a) {
+    a.addEventListener("click", function () {
+      if (window.va) window.va("pageview", { path: "/sample-report-download" });
+    });
+  });
+
   onScroll();
 })();
