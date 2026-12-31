@@ -69,7 +69,7 @@ Programs begin at Establish. Maintain and Update are measured against the baseli
 
 These are the four factual distinctions. They are stated without superlatives so they can be checked.
 
-- Direct field teams. 413 Solution recruits, trains, and dispatches its own technicians. It does not source inspections from third-party networks or gig platforms, which removes the inspector-to-inspector variability common in distributed collection models.
+- Direct field teams. 413 Solution recruits, trains, and dispatches its technicians directly. It does not source inspections from third-party networks or gig platforms, which removes the inspector-to-inspector variability common in distributed collection models.
 - Single controlled methodology. The same fields, the same capture logic, and the same level of detail apply at every location regardless of geography or portfolio size. Remote and rural sites receive the same protocol as metro locations.
 - Chain of evidence traceability. Every data point traces to a named technician, visit, timestamp, and GPS coordinate. The evidentiary discipline is carried over from law enforcement documentation practice.
 - Raw data only scope. The absence of an analytics layer means 413 Solution does not compete with the brokers, carriers, and risk engineering firms it delivers to. This makes the firm usable as a neutral collection vendor inside existing service relationships.
